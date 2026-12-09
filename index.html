@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Hemanth Yarramsetti — 3D Technical Artist - Computer Graphics · XR · Interactive Systems</title>
+<title>Hemanth Yarramsetti — 3D Technical Artist — Computer Graphics · XR · Interactive Systems</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -424,19 +424,19 @@ function Nav() {
             <div className="absolute inset-[3px] rounded-[5px] bg-[#0a0814] flex items-center justify-center mono text-[10px] tracking-widest text-white/80">HY</div>
           </div>
           <div className="leading-tight">
-            <div className="text-sm font-medium tracking-wide">Hemanth Yarramsetti</div>
-            <div className="mono text-[10px] uppercase tracking-[0.18em] text-white/45">Graphics · XR · Interactive Systems</div>
+            <div className="text-sm xl:text-base font-medium tracking-wide">Hemanth Yarramsetti</div>
+            <div className="mono text-[10px] xl:text-[12px] uppercase tracking-[0.18em] text-white/45 xl:text-white/55">Graphics · XR · Interactive Systems</div>
           </div>
         </div>
         <div className={`hidden md:flex items-center gap-1 px-2 py-1 rounded-full ${scrolled ? 'glass' : ''}`}>
           {links.map((l) =>
-          <a key={l} href={`#${l.toLowerCase()}`} className="px-4 py-2 text-sm uppercase tracking-[0.18em] text-white/75 hover:text-white transition-colors relative group">
+          <a key={l} href={`#${l.toLowerCase()}`} className="px-4 py-2 text-sm xl:text-base uppercase tracking-[0.18em] text-white/75 hover:text-white transition-colors relative group">
               {l}
               <span className="absolute left-4 right-4 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-violet-300 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></span>
             </a>
           )}
         </div>
-        <a href="#contact" className="btn-ghost hidden sm:inline-flex">Let's talk</a>
+        <a href="#contact" className="btn-ghost hidden sm:inline-flex xl:!text-[14px]">Let's talk</a>
       </div>
     </nav>);
 
@@ -453,7 +453,7 @@ function Hero({ tweaks }) {
           <span className="pill"><span className="dot"></span> Cleveland, OH</span>
         </div>
         <h1 className="reveal accent-heading font-black uppercase leading-[0.9] tracking-tight" style={{
-          textWrap: 'balance', fontSize: "80px"
+          textWrap: 'balance', fontSize: "72px"
         }}>
           3D Technical Artist<br />Computer Graphics · XR · Interactive Systems
         </h1>
@@ -688,10 +688,10 @@ function Skills() {
 
 /* ---------- PROJECTS — 3 CATEGORY CARDS ---------- */
 const CATEGORIES = [
-{ id: '3d', label: '3D', sub: 'Modeling · Lookdev · Lighting', icon: 'assets/icons/3d.png', hue: 264 },
+{ id: '3d', label: '3D & Look Development', sub: 'Modeling · Texturing · Lighting · Environment Art', icon: 'assets/icons/3d.png', hue: 264 },
 { id: 'gamedev', label: 'Graphics & Game Dev', sub: 'Rendering · Shaders · Gameplay · Programming', icon: 'assets/icons/gamepad.png', hue: 28 },
-{ id: 'xr', label: 'XR', sub: 'Meta Quest · WebXR', icon: 'assets/icons/vr.png', hue: 200 },
-{ id: 'techart', label: 'Tech Art', sub: 'Pipeline · Rigging · Editor Tools', icon: 'assets/icons/tools.png', hue: 150 }];
+{ id: 'xr', label: 'XR & Spatial Computing', sub: 'AR/VR · Robotics · Interaction · Simulation', icon: 'assets/icons/vr.png', hue: 200 },
+{ id: 'techart', label: 'Technical Art & Tools', sub: 'Automation · Pipelines · Optimization · Editor Tools', icon: 'assets/icons/tools.png', hue: 150 }];
 
 
 function Projects() {
