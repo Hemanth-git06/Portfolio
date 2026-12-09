@@ -2,13 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Game Dev — Hemanth Yarramsetti</title>
+<title>Computer Graphics &amp; Game Development — Hemanth Yarramsetti · 3D Technical Artist</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="_subpage.css" />
-<style>:root{ --cat-hue: 28; }</style>
+<style>
+  :root{ --cat-hue: 28; }
+  /* Longer two-line title for this track */
+  .h-title{ font-size: clamp(2.5rem, 5.6vw, 4.75rem); }
+  .section .group-label{ margin-top: 36px; }
+  #computer-graphics, #game-development{ scroll-margin-top: 90px; }
+</style>
 </head>
 <body>
 <div class="nebula"></div>
@@ -18,12 +24,12 @@
   <div class="crumbs mono" style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase;">
     <a href="../index.html">← Hemanth Yarramsetti</a>
     <span class="sep">/</span>
-    <span style="color:white;">Game Dev</span>
+    <span style="color:white;"><span class="lbl-full">Computer Graphics &amp; Game Development</span><span class="lbl-short">Game Dev</span></span>
   </div>
   <div style="display:flex; gap:10px;">
-    <a class="btn-ghost" href="3d.html">3D</a>
-    <a class="btn-ghost" href="xr.html">XR</a>
-    <a class="btn-ghost" href="techart.html">Tech Art</a>
+    <a class="btn-ghost" href="3d.html"><span class="lbl-full">3D &amp; Look Development</span><span class="lbl-short">3D</span></a>
+    <a class="btn-ghost" href="xr.html"><span class="lbl-full">XR &amp; Spatial Computing</span><span class="lbl-short">XR</span></a>
+    <a class="btn-ghost" href="techart.html"><span class="lbl-full">Technical Art &amp; Tools</span><span class="lbl-short">Tech Art</span></a>
   </div>
 </nav>
 
@@ -31,11 +37,13 @@
 
 <section class="hero-section">
   <div>
-    <div class="h-eyebrow">Track 02 / 04 · Shaders &amp; gameplay</div>
-    <h1 class="h-title"><span class="hero-heading">Gameplay &amp;</span><br/><span class="accent-heading">Interaction</span></h1>
-    <p class="h-subtitle">Tight, readable mechanics, AI behaviors and real-time shaders in Unity &amp; Unreal — built in C#, C++ and Shader Graph. Prototypes that feel alive within a week, plus the editor tools and pipelines to ship them faster next time.</p>
+    <div class="h-eyebrow">Track 02 / 04 · Graphics &amp; gameplay</div>
+    <h1 class="h-title"><span class="hero-heading">Computer Graphics &amp;</span><br/><span class="accent-heading">Game Development</span></h1>
+    <p class="h-subtitle">Real-time shaders and rendering experiments alongside tight, readable mechanics and AI behaviors in Unity &amp; Unreal — built in C#, C++ and Shader Graph. Prototypes that feel alive within a week, plus the editor tools and pipelines to ship them faster next time.</p>
     <div class="h-actions">
       <a class="btn-primary" href="../index.html#contact">Get in touch</a>
+      <a class="btn-ghost" href="#computer-graphics">Computer Graphics</a>
+      <a class="btn-ghost" href="#game-development">Game Development</a>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:24px;">
       <span class="pill"><span class="dot"></span>Unity</span>
@@ -46,12 +54,28 @@
     </div>
   </div>
   <div class="icon-card glass-shine">
-    <div class="icon-inner"><img src="../assets/icons/gamepad.png" alt="Game Dev"/></div>
+    <div class="icon-inner"><img src="../assets/icons/gamepad.png" alt="Computer Graphics &amp; Game Development"/></div>
   </div>
 </section>
 
-<section class="section">
-  <h2>Shader experiments</h2>
+<!-- ============================================================
+     COMPUTER GRAPHICS
+     Shaders, Shader Graph, graphics programming, rendering,
+     lighting & visual effects. Add new graphics projects as
+     <article class="project"> blocks — see the template below.
+     ============================================================ -->
+<section class="section" id="computer-graphics">
+  <h2>Computer Graphics</h2>
+  <p class="lead">Shaders, graphics programming and rendering experiments — exploring lighting, materials and real-time visual effects.</p>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;">
+    <span class="pill"><span class="dot"></span>Shader Experiments</span>
+    <span class="pill"><span class="dot"></span>Shader Graph</span>
+    <span class="pill"><span class="dot"></span>Graphics Programming</span>
+    <span class="pill"><span class="dot"></span>Rendering</span>
+    <span class="pill"><span class="dot"></span>Lighting &amp; VFX</span>
+  </div>
+
+  <div class="h-eyebrow group-label">Shader Graph experiments · 03</div>
   <p class="lead">Three real-time shaders built in Unity 6's Shader Graph — toon shading, a hologram pass and a noise-driven dissolve. Each card shows the result, the graph and the material inspector side-by-side.</p>
 
   <div class="projects-list">
@@ -111,6 +135,48 @@
       </div>
     </article>
 
+    <!-- NEW GRAPHICS PROJECT TEMPLATE — copy, uncomment and fill in.
+         Put media in assets/gamedev/ (or a new assets/graphics/ folder).
+         Layout classes: span-12 / span-8 / span-4 + media-16x9, video, media-inspector contain.
+    <article class="project">
+      <header class="project-head">
+        <div class="project-num mono">04</div>
+        <div class="project-info">
+          <h3 class="project-name">Project name</h3>
+          <p class="project-desc">Short description of the technique and result.</p>
+          <div class="project-tags">
+            <span class="tag">Tag</span><span class="tag">Tag</span>
+          </div>
+        </div>
+      </header>
+      <div class="shader-grid">
+        <figure class="span-12 media-16x9 video"><video src="../assets/gamedev/your-video.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
+        <figure class="span-8 media-16x9"><img src="../assets/gamedev/your-image.png" alt=""/></figure>
+        <figure class="span-4 media-inspector contain"><img src="../assets/gamedev/your-detail.png" alt=""/></figure>
+      </div>
+    </article>
+    -->
+
+  </div>
+</section>
+
+<!-- ============================================================
+     GAME DEVELOPMENT
+     Gameplay mechanics, player interaction, physics, AI,
+     prototypes & game jams. When adding a project, wrap articles in
+     <div class="projects-list"> … </div> below the pills, using the
+     same <article class="project"> template as above.
+     ============================================================ -->
+<section class="section" id="game-development">
+  <h2>Game Development</h2>
+  <p class="lead">Gameplay systems and interactive prototypes in Unity &amp; Unreal.</p>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;">
+    <span class="pill"><span class="dot"></span>Gameplay Mechanics</span>
+    <span class="pill"><span class="dot"></span>Player Interaction</span>
+    <span class="pill"><span class="dot"></span>Physics Systems</span>
+    <span class="pill"><span class="dot"></span>AI Behaviors</span>
+    <span class="pill"><span class="dot"></span>Game Prototypes</span>
+    <span class="pill"><span class="dot"></span>Game Jams</span>
   </div>
 </section>
 
@@ -130,8 +196,8 @@
 </section>
 
 <footer class="page-foot">
-  <div>© 2026 Hemanth Yarramsetti</div>
-  <div>Game Dev · Unity · Unreal · C++ · C#</div>
+  <div>© 2026 Hemanth Yarramsetti · 3D Technical Artist — Computer Graphics · XR · Interactive Systems</div>
+  <div>Graphics &amp; Game Dev · Unity · Unreal · C++ · C#</div>
   <a href="../index.html">Back to home ↗</a>
 </footer>
 
