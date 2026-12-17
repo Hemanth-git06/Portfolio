@@ -172,7 +172,7 @@
   /* ----- Skills Marquee ----- */
   .skills-track{
     display:flex; gap: 18px; width: max-content;
-    animation: skillScroll 60s linear infinite;
+    animation: skillScroll 74s linear infinite;
     will-change: transform;
   }
   .skills-track:hover{ animation-play-state: paused; }
@@ -488,6 +488,7 @@ function Hero({ tweaks }) {
 /* ---------- SKILLS MARQUEE ---------- */
 const SKILLS = [
 { name: 'Maya', src: 'assets/skills/maya.jpg', blend: 'normal' },
+{ name: 'Blender', src: 'assets/skills/blender.svg', blend: 'normal' },
 { name: 'Substance Painter', src: 'assets/skills/substance.svg', blend: 'normal' },
 { name: 'Arnold', src: 'assets/skills/arnold.png', blend: 'normal' },
 { name: 'Fusion 360', src: 'assets/skills/fusion.png', blend: 'normal' },
@@ -495,9 +496,11 @@ const SKILLS = [
 { name: 'Figma', src: 'assets/skills/figma.png', blend: 'normal' },
 { name: 'Unity', src: 'assets/skills/unity.svg', blend: 'invert' },
 { name: 'Unreal Engine', src: 'assets/skills/unreal.svg', blend: 'invert' },
+{ name: 'RealityKit', src: 'assets/skills/realitykit.svg', blend: 'normal' },
 { name: 'C#', src: 'assets/skills/csharp.svg', blend: 'normal' },
 { name: 'C++', src: 'assets/skills/cplus.svg', blend: 'normal' },
 { name: 'Python', src: 'assets/skills/python.png', blend: 'normal' },
+{ name: 'Swift', src: 'assets/skills/swift.svg', blend: 'normal' },
 { name: 'Revit', src: 'assets/skills/revit.png', blend: 'normal' },
 { name: 'NVIDIA', src: 'assets/skills/nvidia.svg', blend: 'normal' }];
 
@@ -508,7 +511,7 @@ function SkillsMarquee() {
     <section id="toolbelt" className="relative py-24 md:py-32 overflow-hidden">
       <div className="px-5 sm:px-8 md:px-10 mb-10 flex items-end justify-between">
         <div className="reveal">
-          <div className="mono text-[11px] uppercase tracking-[0.2em] text-white/55 mb-2">Toolbelt · 13</div>
+          <div className="mono text-[11px] uppercase tracking-[0.2em] text-white/55 mb-2">Toolbelt · 16</div>
           <h2 className="text-3xl md:text-5xl font-bold">Software & languages I live in</h2>
         </div>
         <div className="hidden md:flex items-center gap-2 reveal">
