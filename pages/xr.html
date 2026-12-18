@@ -8,7 +8,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="_subpage.css" />
-<style>:root{ --cat-hue: 200; }</style>
+<style>
+  :root{ --cat-hue: 200; }
+  /* MED XR: subtitle and four-up screenshot gallery */
+  .project-sub{ margin-top: 6px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsl(var(--cat-hue) 90% 72%); }
+  .shader-grid .span-3{ grid-column: span 3; }
+  @media (max-width: 860px){ .shader-grid .span-3{ grid-column: span 6; } }
+</style>
 </head>
 <body>
 <div class="nebula"></div>
@@ -31,7 +37,7 @@
 
 <section class="hero-section">
   <div>
-    <div class="h-eyebrow">Track 03 / 04 · 5 projects</div>
+    <div class="h-eyebrow">Track 03 / 04 · 6 projects</div>
     <h1 class="h-title"><span class="hero-heading">XR &amp; Spatial</span><br/><span class="accent-heading">Computing</span></h1>
     <p class="h-subtitle">Hand-tracking, locomotion and interaction systems for Quest, Vision Pro and WebXR — built around presence, comfort and clarity. Comfortable across the stack from OpenXR up to interaction toolkits.</p>
     <div class="h-actions">
@@ -153,6 +159,36 @@
       </header>
       <div class="case-media contain-video" aria-label="SpatialForge demo in the visionOS simulator">
         <video src="../assets/xr/spatialforge-demo.mp4" autoplay loop muted playsinline preload="metadata"></video>
+      </div>
+    </article>
+
+    <article class="project" id="med-xr">
+      <header class="project-head">
+        <div class="project-num mono">P4</div>
+        <div class="project-info">
+          <h3 class="project-name">MED XR</h3>
+          <p class="project-sub mono">Interactive Mixed Reality Medical Anatomy Explorer</p>
+          <p class="project-desc">MED XR is an educational prototype for exploring the human knee on Meta Quest 3. You can pull the joint apart, bend it, and study its bones, cartilage, menisci and ligaments with your hands, in a virtual room or in your own space.</p>
+          <ul class="project-desc" style="padding-left:20px; list-style:disc;">
+            <li>Exploded view and knee flexion, each on its own slider</li>
+            <li>12 selectable structures, with an option to isolate one</li>
+            <li>Layers to show or hide bones, cartilage, menisci and ligaments</li>
+            <li>Info card with a short description of the selected structure</li>
+            <li>Hand tracking to pinch, grab and turn the model</li>
+            <li>Switch between a virtual room and mixed reality</li>
+          </ul>
+          <p class="project-desc">Knee geometry comes from the Open Knee(s) project. Bending is a simplified visualization, and the app is not intended for clinical use.</p>
+          <div class="project-tags">
+            <span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">URP</span><span class="tag">OpenXR</span><span class="tag">XR Interaction Toolkit</span><span class="tag">Meta Quest 3</span>
+          </div>
+        </div>
+      </header>
+      <div class="shader-grid">
+        <figure class="span-12 media-16x9 video"><video src="../assets/xr/medxr/med-xr-demo.mp4" poster="../assets/xr/medxr/exploded.jpg" autoplay loop muted playsinline controls preload="metadata" aria-label="MED XR 30-second demo on Meta Quest 3"></video></figure>
+        <figure class="span-3 media-16x9"><img src="../assets/xr/medxr/select.jpg" alt="Femur selected and highlighted, with its info card above the knee" loading="lazy"/></figure>
+        <figure class="span-3 media-16x9"><img src="../assets/xr/medxr/flexion.jpg" alt="Knee bent using the flexion slider" loading="lazy"/></figure>
+        <figure class="span-3 media-16x9"><img src="../assets/xr/medxr/grab.jpg" alt="Knee model grabbed and turned by hand" loading="lazy"/></figure>
+        <figure class="span-3 media-16x9"><img src="../assets/xr/medxr/mixed-reality.jpg" alt="Knee model and panels in a real room in mixed reality" loading="lazy"/></figure>
       </div>
     </article>
   </div>
