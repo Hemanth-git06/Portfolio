@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Hemanth Yarramsetti — 3D Technical Artist — Computer Graphics · XR · Interactive Systems</title>
+<title>Hemanth Yarramsetti — XR &amp; Real-Time 3D Developer · Graphics &amp; Simulation · Technical Artist</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -425,7 +425,7 @@ function Nav() {
           </div>
           <div className="leading-tight">
             <div className="text-sm xl:text-base font-medium tracking-wide">Hemanth Yarramsetti</div>
-            <div className="mono text-[10px] xl:text-[12px] uppercase tracking-[0.18em] text-white/45 xl:text-white/55">Graphics · XR · Interactive Systems</div>
+            <div className="mono text-[10px] xl:text-[12px] uppercase tracking-[0.18em] text-white/45 xl:text-white/55">XR · Graphics · Technical Art</div>
           </div>
         </div>
         <div className={`hidden md:flex items-center gap-1 px-2 py-1 rounded-full ${scrolled ? 'glass' : ''}`}>
@@ -445,19 +445,24 @@ function Nav() {
 /* ---------- HERO ---------- */
 function Hero({ tweaks }) {
   return (
-    <section id="top" className="relative min-h-screen flex flex-col px-5 sm:px-8 md:px-10 pt-28 pb-10">
+    <section id="top" className="relative min-h-[82vh] flex flex-col px-5 sm:px-8 md:px-10 pt-28 pb-10">
       <div className="grid-veil"></div>
 
       <div className="flex-1 flex flex-col justify-center items-center text-center relative">
         <div className="reveal mb-6">
           <span className="pill"><span className="dot"></span> Cleveland, OH</span>
         </div>
-        <h1 className="reveal accent-heading font-black uppercase leading-[0.9] tracking-tight" style={{
-          textWrap: 'balance', fontSize: "72px"
+        <h1 className="reveal accent-heading font-black uppercase leading-[1] tracking-tight" style={{
+          textWrap: 'balance', fontSize: 'clamp(36px, 5vw, 50px)'
         }}>
-          3D Technical Artist<br />Computer Graphics · XR · Interactive Systems
+          XR & Real-Time 3D Developer
         </h1>
-        <p className="reveal mt-8 max-w-xl text-white/70 text-base md:text-lg leading-relaxed" style={{ transitionDelay: '0.2s' }}>
+        <p className="reveal mt-4 font-medium uppercase text-white/85" style={{
+          textWrap: 'balance', fontSize: 'clamp(14px, 2vw, 20px)', lineHeight: 1.4, letterSpacing: '0.1em', transitionDelay: '0.1s'
+        }}>
+          Graphics · Simulation · Technical Art
+        </p>
+        <p className="reveal mt-6 max-w-xl text-white/70 text-base md:text-lg leading-relaxed" style={{ transitionDelay: '0.2s' }}>
           Bridging creative design, real-time graphics and engineering to build immersive digital experiences.
         </p>
 
@@ -691,10 +696,10 @@ function Skills() {
 
 /* ---------- PROJECTS — 3 CATEGORY CARDS ---------- */
 const CATEGORIES = [
-{ id: '3d', label: '3D & Look Development', sub: 'Modeling · Texturing · Lighting · Environment Art', icon: 'assets/icons/3d.png', hue: 264 },
-{ id: 'gamedev', label: 'Graphics & Game Dev', sub: 'Rendering · Shaders · Gameplay · Programming', icon: 'assets/icons/gamepad.png', hue: 28 },
 { id: 'xr', label: 'XR & Spatial Computing', sub: 'AR/VR · Robotics · Interaction · Simulation', icon: 'assets/icons/vr.png', hue: 200 },
-{ id: 'techart', label: 'Technical Art & Tools', sub: 'Automation · Pipelines · Optimization · Editor Tools', icon: 'assets/icons/tools.png', hue: 150 }];
+{ id: 'gamedev', label: 'Graphics & Simulation', sub: 'Rendering · Shaders · Physics · Gameplay', icon: 'assets/icons/gamepad.png', hue: 28 },
+{ id: 'techart', label: 'Technical Art & Tools', sub: 'Automation · Pipelines · Optimization · Editor Tools', icon: 'assets/icons/tools.png', hue: 150 },
+{ id: '3d', label: '3D & Look Development', sub: 'Modeling · Texturing · Lighting · Environment Art', icon: 'assets/icons/3d.png', hue: 264 }];
 
 
 function Projects() {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Computer Graphics &amp; Game Development — Hemanth Yarramsetti · 3D Technical Artist</title>
+<title>Graphics &amp; Simulation — Hemanth Yarramsetti · XR &amp; Real-Time 3D Developer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,15 +10,40 @@
 <link rel="stylesheet" href="_subpage.css" />
 <style>
   :root{ --cat-hue: 28; }
-  /* Longer two-line title for this track */
-  .h-title{ font-size: clamp(2.5rem, 5.6vw, 4.75rem); }
   .section .group-label{ margin-top: 36px; }
-  #computer-graphics, #game-development{ scroll-margin-top: 90px; }
-  /* First Ray of Light: subtitle, role line and four-up screenshot gallery */
-  .project-sub{ margin-top: 6px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsl(var(--cat-hue) 90% 72%); }
-  .project-role{ color: rgba(255,255,255,0.92); font-weight: 600; }
-  .shader-grid .span-3{ grid-column: span 3; }
-  @media (max-width: 860px){ .shader-grid .span-3{ grid-column: span 6; } }
+  #computer-graphics, #simulation{ scroll-margin-top: 90px; }
+
+  /* Compact shader cards: three across on desktop; text beside media on tablets; stacked on phones */
+  .shader-cards{ margin-top: 32px; display: grid; gap: 40px 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shader-cards .project{ display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 18px; }
+  .shader-cards .project-head{ position: relative; display: flex; align-items: stretch; padding-bottom: 16px; }
+  .shader-cards .project-info{ flex: 1; display: flex; flex-direction: column; }
+  .shader-cards .project-num{ position: absolute; top: 0; right: 0; font-size: 26px; line-height: 1.1; }
+  .shader-cards .project-name{ font-size: 1.5rem; padding-right: 44px; }
+  .shader-cards .project-desc{ font-size: 0.9rem; line-height: 1.55; }
+  .shader-cards .project-tags{ margin-top: auto; padding-top: 14px; }
+  .shader-cards .shader-grid{ gap: 10px; align-content: start; }
+  .shader-cards .shader-grid > figure{ border-radius: 14px; }
+  .shader-cards .thumb{ height: 120px; }
+  .shader-cards .thumb a{ display: block; height: 100%; }
+  .shader-cards .thumb img{ width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+  .shader-cards .thumb.contain img{ object-fit: contain; }
+  .shader-cards .thumb:hover img{ transform: scale(1.03); }
+  .shader-cards .full{ grid-column: span 12; }
+  .shader-cards .t8{ grid-column: span 8; }
+  .shader-cards .t6{ grid-column: span 6; }
+  .shader-cards .t4{ grid-column: span 4; }
+  .shader-cards .t3{ grid-column: span 3; }
+  @media (max-width: 1000px){
+    .shader-cards{ grid-template-columns: 1fr; }
+    .shader-cards .project{ grid-template-rows: none; grid-row: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+    .shader-cards .project-head{ border-bottom: 0; padding-bottom: 0; }
+    .shader-cards .project-tags{ margin-top: 0; }
+  }
+  @media (max-width: 700px){
+    .shader-cards .project{ grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .shader-cards .thumb{ height: 96px; }
+  }
 </style>
 </head>
 <body>
@@ -29,12 +54,12 @@
   <div class="crumbs mono" style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase;">
     <a href="../index.html">← Hemanth Yarramsetti</a>
     <span class="sep">/</span>
-    <span style="color:white;"><span class="lbl-full">Computer Graphics &amp; Game Development</span><span class="lbl-short">Game Dev</span></span>
+    <span style="color:white;"><span class="lbl-full">Graphics &amp; Simulation</span><span class="lbl-short">Graphics</span></span>
   </div>
   <div style="display:flex; gap:10px;">
-    <a class="btn-ghost" href="3d.html"><span class="lbl-full">3D &amp; Look Development</span><span class="lbl-short">3D</span></a>
     <a class="btn-ghost" href="xr.html"><span class="lbl-full">XR &amp; Spatial Computing</span><span class="lbl-short">XR</span></a>
     <a class="btn-ghost" href="techart.html"><span class="lbl-full">Technical Art &amp; Tools</span><span class="lbl-short">Tech Art</span></a>
+    <a class="btn-ghost" href="3d.html"><span class="lbl-full">3D &amp; Look Development</span><span class="lbl-short">3D</span></a>
   </div>
 </nav>
 
@@ -42,13 +67,13 @@
 
 <section class="hero-section">
   <div>
-    <div class="h-eyebrow">Track 02 / 04 · Graphics &amp; gameplay</div>
-    <h1 class="h-title"><span class="hero-heading">Computer Graphics &amp;</span><br/><span class="accent-heading">Game Development</span></h1>
+    <div class="h-eyebrow">Track 02 / 04 · 3 projects</div>
+    <h1 class="h-title"><span class="hero-heading">Graphics &amp;</span><br/><span class="accent-heading">Simulation</span></h1>
     <p class="h-subtitle">Real-time shaders and rendering experiments alongside tight, readable mechanics and AI behaviors in Unity &amp; Unreal — built in C#, C++ and Shader Graph. Prototypes that feel alive within a week, plus the editor tools and pipelines to ship them faster next time.</p>
     <div class="h-actions">
       <a class="btn-primary" href="../index.html#contact">Get in touch</a>
       <a class="btn-ghost" href="#computer-graphics">Computer Graphics</a>
-      <a class="btn-ghost" href="#game-development">Game Development</a>
+      <a class="btn-ghost" href="#simulation">Simulation &amp; Gameplay</a>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:24px;">
       <span class="pill"><span class="dot"></span>Unity</span>
@@ -59,7 +84,7 @@
     </div>
   </div>
   <div class="icon-card glass-shine">
-    <div class="icon-inner"><img src="../assets/icons/gamepad.png" alt="Computer Graphics &amp; Game Development"/></div>
+    <div class="icon-inner"><img src="../assets/icons/gamepad.png" alt="Graphics &amp; Simulation"/></div>
   </div>
 </section>
 
@@ -81,9 +106,9 @@
   </div>
 
   <div class="h-eyebrow group-label">Shader Graph experiments · 03</div>
-  <p class="lead">Three real-time shaders built in Unity 6's Shader Graph — toon shading, a hologram pass and a noise-driven dissolve. Each card shows the result, the graph and the material inspector side-by-side.</p>
+  <p class="lead">Three real-time shaders built in Unity 6's Shader Graph — toon shading, a hologram pass and a noise-driven dissolve. Each card shows the result, the graph and the material inspector. Click an image to view it full size.</p>
 
-  <div class="projects-list">
+  <div class="shader-cards">
 
     <article class="project">
       <header class="project-head">
@@ -97,9 +122,9 @@
         </div>
       </header>
       <div class="shader-grid">
-        <figure class="span-12 media-16x9 video"><video src="../assets/gamedev/toon.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
-        <figure class="span-8 media-16x9"><img src="../assets/gamedev/toon-graph.png" alt="Toon shader graph in Unity"/></figure>
-        <figure class="span-4 media-inspector contain"><img src="../assets/gamedev/toon-inspector.png" alt="Toon material inspector"/></figure>
+        <figure class="full media-16x9 video"><video src="../assets/gamedev/toon.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
+        <figure class="thumb t8"><a href="../assets/gamedev/toon-graph.png" target="_blank" rel="noopener"><img src="../assets/gamedev/toon-graph.png" alt="Toon shader graph in Unity"/></a></figure>
+        <figure class="thumb t4 contain"><a href="../assets/gamedev/toon-inspector.png" target="_blank" rel="noopener"><img src="../assets/gamedev/toon-inspector.png" alt="Toon material inspector"/></a></figure>
       </div>
     </article>
 
@@ -115,10 +140,10 @@
         </div>
       </header>
       <div class="shader-grid">
-        <figure class="span-8 media-16x9 video"><video src="../assets/gamedev/hologram.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
-        <figure class="span-4 media-16x9"><img src="../assets/gamedev/hologram-side.png" alt="Hologram rifle in the game view"/></figure>
-        <figure class="span-8 media-16x9"><img src="../assets/gamedev/hologram-graph.png" alt="Hologram shader graph"/></figure>
-        <figure class="span-4 media-inspector contain"><img src="../assets/gamedev/hologram-inspector.png" alt="Hologram material inspector"/></figure>
+        <figure class="full media-16x9 video"><video src="../assets/gamedev/hologram.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
+        <figure class="thumb t6"><a href="../assets/gamedev/hologram-graph.png" target="_blank" rel="noopener"><img src="../assets/gamedev/hologram-graph.png" alt="Hologram shader graph"/></a></figure>
+        <figure class="thumb t3"><a href="../assets/gamedev/hologram-side.png" target="_blank" rel="noopener"><img src="../assets/gamedev/hologram-side.png" alt="Hologram rifle in the game view"/></a></figure>
+        <figure class="thumb t3 contain"><a href="../assets/gamedev/hologram-inspector.png" target="_blank" rel="noopener"><img src="../assets/gamedev/hologram-inspector.png" alt="Hologram material inspector"/></a></figure>
       </div>
     </article>
 
@@ -134,15 +159,15 @@
         </div>
       </header>
       <div class="shader-grid">
-        <figure class="span-12 media-16x9 video"><video src="../assets/gamedev/dissolve.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
-        <figure class="span-8 media-16x9"><img src="../assets/gamedev/dissolve-graph.png" alt="Dissolve shader graph"/></figure>
-        <figure class="span-4 media-inspector contain"><img src="../assets/gamedev/dissolve-inspector.png" alt="Dissolve material inspector"/></figure>
+        <figure class="full media-16x9 video"><video src="../assets/gamedev/dissolve.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
+        <figure class="thumb t8"><a href="../assets/gamedev/dissolve-graph.png" target="_blank" rel="noopener"><img src="../assets/gamedev/dissolve-graph.png" alt="Dissolve shader graph"/></a></figure>
+        <figure class="thumb t4 contain"><a href="../assets/gamedev/dissolve-inspector.png" target="_blank" rel="noopener"><img src="../assets/gamedev/dissolve-inspector.png" alt="Dissolve material inspector"/></a></figure>
       </div>
     </article>
 
     <!-- NEW GRAPHICS PROJECT TEMPLATE — copy, uncomment and fill in.
          Put media in assets/gamedev/ (or a new assets/graphics/ folder).
-         Layout classes: span-12 / span-8 / span-4 + media-16x9, video, media-inspector contain.
+         Cards sit three across. Media: one "full" video, then a row of thumbs whose t8/t6/t4/t3 widths add up to 12.
     <article class="project">
       <header class="project-head">
         <div class="project-num mono">04</div>
@@ -155,9 +180,9 @@
         </div>
       </header>
       <div class="shader-grid">
-        <figure class="span-12 media-16x9 video"><video src="../assets/gamedev/your-video.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
-        <figure class="span-8 media-16x9"><img src="../assets/gamedev/your-image.png" alt=""/></figure>
-        <figure class="span-4 media-inspector contain"><img src="../assets/gamedev/your-detail.png" alt=""/></figure>
+        <figure class="full media-16x9 video"><video src="../assets/gamedev/your-video.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
+        <figure class="thumb t8"><a href="../assets/gamedev/your-image.png" target="_blank" rel="noopener"><img src="../assets/gamedev/your-image.png" alt=""/></a></figure>
+        <figure class="thumb t4 contain"><a href="../assets/gamedev/your-detail.png" target="_blank" rel="noopener"><img src="../assets/gamedev/your-detail.png" alt=""/></a></figure>
       </div>
     </article>
     -->
@@ -166,14 +191,14 @@
 </section>
 
 <!-- ============================================================
-     GAME DEVELOPMENT
+     SIMULATION & GAMEPLAY
      Gameplay mechanics, player interaction, physics, AI,
-     prototypes & game jams. When adding a project, wrap articles in
+     prototypes. (Game jams live on xr.html.) When adding a project, wrap articles in
      <div class="projects-list"> … </div> below the pills, using the
      same <article class="project"> template as above.
      ============================================================ -->
-<section class="section" id="game-development">
-  <h2>Game Development</h2>
+<section class="section" id="simulation">
+  <h2>Simulation &amp; Gameplay</h2>
   <p class="lead">Gameplay systems and interactive prototypes in Unity &amp; Unreal.</p>
   <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;">
     <span class="pill"><span class="dot"></span>Gameplay Mechanics</span>
@@ -181,33 +206,6 @@
     <span class="pill"><span class="dot"></span>Physics Systems</span>
     <span class="pill"><span class="dot"></span>AI Behaviors</span>
     <span class="pill"><span class="dot"></span>Game Prototypes</span>
-    <span class="pill"><span class="dot"></span>Game Jams</span>
-  </div>
-
-  <div class="projects-list">
-
-    <article class="project" id="first-ray-of-light">
-      <header class="project-head">
-        <div class="project-num mono">01</div>
-        <div class="project-info">
-          <h3 class="project-name">First Ray of Light</h3>
-          <p class="project-sub mono">24-Hour VR Survival Game</p>
-          <p class="project-desc">A vaporwave-inspired VR survival game built in 24 hours around the jam's mechanical theme, <em>Speed of Light</em>. Each run lasts 8 min 20 s, the time sunlight takes to reach Earth. Players fire photon arrows that travel at the speed of light, use mirror reflections, fight off enemies and ride elevators between levels to complete time-sensitive objectives.</p>
-          <p class="project-desc"><strong class="project-role">Technical Lead &amp; Integrator:</strong> scene construction, level integration, XR interactions, locomotion, performance optimization and headset deployment.</p>
-          <div class="project-tags">
-            <span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">URP</span><span class="tag">OpenXR</span><span class="tag">XR Interaction Toolkit</span><span class="tag">Meta Quest 3S</span>
-          </div>
-        </div>
-      </header>
-      <div class="shader-grid">
-        <figure class="span-12 media-16x9 video"><video src="../assets/gamedev/gamejam/first-ray-showcase.mp4" poster="../assets/gamedev/gamejam/first-ray-cover.jpg" autoplay loop muted playsinline controls preload="metadata" aria-label="First Ray of Light 30-second gameplay showcase"></video></figure>
-        <figure class="span-3 media-16x9"><img src="../assets/gamedev/gamejam/archery.jpg" alt="Drawing the bow on an enemy in the neon atrium" loading="lazy"/></figure>
-        <figure class="span-3 media-16x9"><img src="../assets/gamedev/gamejam/combat.jpg" alt="Enemy approaching across the neon grid floor" loading="lazy"/></figure>
-        <figure class="span-3 media-16x9"><img src="../assets/gamedev/gamejam/level-two.jpg" alt="Level two of the vaporwave mall" loading="lazy"/></figure>
-        <figure class="span-3 media-16x9"><img src="../assets/gamedev/gamejam/elevator.jpg" alt="Elevator panel used to move between levels" loading="lazy"/></figure>
-      </div>
-    </article>
-
   </div>
 </section>
 
@@ -227,8 +225,8 @@
 </section>
 
 <footer class="page-foot">
-  <div>© 2026 Hemanth Yarramsetti · 3D Technical Artist — Computer Graphics · XR · Interactive Systems</div>
-  <div>Graphics &amp; Game Dev · Unity · Unreal · C++ · C#</div>
+  <div>© 2026 Hemanth Yarramsetti · XR &amp; Real-Time 3D Developer · Graphics &amp; Simulation · Technical Artist</div>
+  <div>Graphics &amp; Simulation · Unity · Unreal · C++ · C#</div>
   <a href="../index.html">Back to home ↗</a>
 </footer>
 
