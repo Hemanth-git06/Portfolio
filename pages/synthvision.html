@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SynthVision — Hemanth Yarramsetti · XR &amp; Real-Time 3D Developer</title>
+<meta name="description" content="SynthVision turns Unreal Engine into a generator of labelled training images for computer vision." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="_subpage.css" />
+<style>
+  :root{ --cat-hue: 28; }
+
+  /* Single-project page: one centred column, same type and frames as the category pages */
+  .case{ max-width: 1048px; margin: 0 auto; }
+  .case-hero{ padding: 130px 24px 40px; }
+  .case-hero .h-title{ font-size: clamp(2.6rem, 9vw, 7rem); }
+  .case-hero .case-sub{ margin-top: 18px; font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 500; line-height: 1.3; }
+  .case-hero .h-subtitle{ margin-top: 12px; max-width: 640px; }
+  .case .section{ padding: 40px 24px; }
+  .case .project-desc + .project-desc{ margin-top: 14px; }
+  .case strong{ color: #fff; font-weight: 600; }
+
+  /* Keeps the top bar readable while the white charts scroll under it */
+  .subnav{ background: linear-gradient(180deg, rgba(7,6,11,0.92), rgba(7,6,11,0.72)); }
+
+  /* Media keep their own proportions, so nothing is cropped */
+  .shot{ margin-top: 28px; }
+  .shot .frame{ display: block; border-radius: 18px; overflow: hidden; background: #0a0816; border: 1px solid rgba(255,255,255,0.08); transition: border-color .25s ease; }
+  .shot a.frame:hover{ border-color: rgba(255,255,255,0.28); }
+  .shot a.frame:focus-visible, .chart-frame a:focus-visible{ outline: 2px solid hsl(var(--cat-hue) 90% 70%); outline-offset: 3px; }
+  .shot img, .shot video{ width: 100%; height: auto; display: block; }
+  .shot figcaption{ margin-top: 10px; color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.5; max-width: 760px; }
+
+  /* Charts are drawn on white. They scroll sideways on phones so their notes stay readable */
+  .chart-frame{ background: #fff; border-radius: 18px; padding: 16px; overflow-x: auto; }
+  .chart-frame img{ min-width: 690px; max-width: none; }
+  .swipe-hint{ display: none; }
+  @media (max-width: 760px){ .swipe-hint{ display: inline; } }
+
+  .steps{ list-style: none; margin-top: 24px; display: grid; gap: 0 40px; grid-template-columns: 1fr 1fr; }
+  .steps li{ display: grid; grid-template-columns: 34px 1fr; padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); line-height: 1.55; }
+  .steps .n{ color: hsl(var(--cat-hue) 90% 70%); font-size: 12px; line-height: 1.95; }
+  @media (max-width: 700px){ .steps{ grid-template-columns: 1fr; } }
+
+  .case-note{ margin-top: 20px; max-width: 760px; padding: 14px 18px; border-radius: 14px; border: 1px solid hsl(var(--cat-hue) 80% 60% / 0.4); background: hsl(var(--cat-hue) 80% 50% / 0.1); line-height: 1.55; }
+  .limits{ margin: 14px 0 0 20px; max-width: 740px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+  .limits li + li{ margin-top: 8px; }
+  .tech{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="nebula"></div>
+<div class="grid-veil"></div>
+
+<nav class="subnav">
+  <div class="crumbs mono" style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase;">
+    <a href="gamedev.html#simulation">← <span class="lbl-full">Graphics &amp; Simulation</span><span class="lbl-short">Graphics</span></a>
+    <span class="sep">/</span>
+    <span style="color:white;">SynthVision</span>
+  </div>
+</nav>
+
+<main class="page-wrap">
+<div class="case">
+
+<header class="case-hero">
+  <div class="h-eyebrow">Graphics &amp; Simulation · Personal project · 2026</div>
+  <h1 class="h-title"><span class="accent-heading">SynthVision</span></h1>
+  <p class="case-sub">Real-Time Simulation &amp; Synthetic Data Toolkit</p>
+  <p class="h-subtitle">SynthVision turns Unreal Engine into a generator of labelled training images for computer vision.</p>
+
+  <figure class="shot">
+    <div class="frame"><video src="../assets/gamedev/synthvision/synthvision_demo.mp4" poster="../assets/gamedev/synthvision/poster.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Demonstration of SynthVision, from setting up a scenario to comparing detectors"></video></div>
+    <figcaption>The whole process in 56 seconds. No sound. Any detector results shown were measured on rendered scenes; real photos have not been tested yet.</figcaption>
+  </figure>
+</header>
+
+<section class="section">
+  <h2>Overview</h2>
+  <p class="project-desc">Teaching a computer to recognise objects takes thousands of labelled images, and labelling them by hand is slow. SynthVision builds the scenes instead. It places objects, lets physics settle them, and varies light, materials, camera and background. Then it captures colour, depth and segmentation masks of the same instant.</p>
+  <p class="project-desc">Because the simulation knows where everything is, boxes, occlusion and 3D poses are calculated, not drawn by hand.</p>
+  <figure class="shot">
+    <a class="frame" href="../assets/gamedev/synthvision/cover-sensors.jpg" target="_blank" rel="noopener"><img src="../assets/gamedev/synthvision/cover-sensors.jpg" width="1944" height="480" loading="lazy" alt="Four views of the same pile of mugs, bottles and boxes: colour, depth, class mask and instance mask"/></a>
+    <figcaption>One scene as colour, depth, class mask and instance mask</figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><span class="n mono">01</span><span><strong>Configure</strong> a scenario in the editor or in a file.</span></li>
+    <li><span class="n mono">02</span><span><strong>Simulate</strong> objects falling and coming to rest with Chaos physics. Scenes that do not settle are thrown away.</span></li>
+    <li><span class="n mono">03</span><span><strong>Randomize</strong> light, materials, objects, camera and background. Each sample has its own seed, so its settings can be recreated.</span></li>
+    <li><span class="n mono">04</span><span><strong>Capture</strong> RGB, metric depth, class masks and instance masks.</span></li>
+    <li><span class="n mono">05</span><span><strong>Validate</strong> every sample. For example, the depth inside a mask must lie within that object's 3D box.</span></li>
+    <li><span class="n mono">06</span><span><strong>Export</strong> a dataset for COCO and YOLO tools.</span></li>
+    <li><span class="n mono">07</span><span><strong>Evaluate</strong> object detectors trained on the datasets.</span></li>
+  </ol>
+  <p class="project-desc" style="margin-top:20px;">Three environments share the same code: a tabletop, an industrial inspection plate and a robotics bin.</p>
+  <figure class="shot">
+    <a class="frame" href="../assets/gamedev/synthvision/randomization.jpg" target="_blank" rel="noopener"><img src="../assets/gamedev/synthvision/randomization.jpg" width="1920" height="1080" loading="lazy" alt="Grid of sixteen tabletop scenes with different light, colours, objects and backgrounds"/></a>
+    <figcaption>Sixteen samples of one preset</figcaption>
+  </figure>
+  <figure class="shot">
+    <a class="frame" href="../assets/gamedev/synthvision/environments.jpg" target="_blank" rel="noopener"><img src="../assets/gamedev/synthvision/environments.jpg" width="1920" height="744" loading="lazy" alt="Rendered samples with metal parts on a plate and objects in a bin"/></a>
+    <figcaption>The inspection and robotics environments</figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2>The editor tool</h2>
+  <p class="project-desc">SynthVision Studio is a panel inside Unreal Editor for choosing scenarios, setting ranges, previewing sensors, running captures and inspecting samples. A command line does the same work without a window. If a job is killed, it continues without losing or repeating a sample.</p>
+  <figure class="shot">
+    <a class="frame" href="../assets/gamedev/synthvision/studio.jpg" target="_blank" rel="noopener"><img src="../assets/gamedev/synthvision/studio.jpg" width="1920" height="1041" loading="lazy" alt="Unreal Editor with the Studio panel showing a labelled preview of a pile of objects"/></a>
+    <figcaption>SynthVision Studio in Unreal Editor</figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2>Optimization</h2>
+  <p class="project-desc">Profiling showed that the processor and the graphics card spent most of the capture time waiting for each other. Reading images back a few captures later, and other fixes, cut a randomized 1024 x 1024 sample from 0.76 to 0.41 seconds. Depth, masks and object poses stayed identical.</p>
+  <p class="project-desc">One RTX 5070 makes about 140 to 190 labelled images per minute. A job of 1,000 samples finished without a failed sample.</p>
+  <figure class="shot">
+    <div class="chart-frame"><a href="../assets/gamedev/synthvision/stage_times.svg" target="_blank" rel="noopener"><img src="../assets/gamedev/synthvision/stage_times.svg" width="860" height="498" loading="lazy" alt="Bar chart: capturing colour fell from 477 to 240 milliseconds, depth and masks from 92 to 20"/></a></div>
+    <figcaption>Time per sample before and after optimization<span class="swipe-hint">. Swipe sideways to see the whole chart.</span></figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2>Experiment</h2>
+  <p class="project-desc">Does varying the training scenes make a detector more robust? Two groups of detectors were trained on 1,000 images each, one on fixed scenes and one on randomized scenes. On 200 unseen randomized scenes, all of them rendered, the randomized group reached a score (mAP50) of 0.98, the fixed group 0.60.</p>
+  <p class="case-note"><strong>These are rendered test scenes. Real photos have not been tested yet.</strong></p>
+  <figure class="shot">
+    <div class="chart-frame"><a href="../assets/gamedev/synthvision/domain_randomization.svg" target="_blank" rel="noopener"><img src="../assets/gamedev/synthvision/domain_randomization.svg" width="860" height="372" loading="lazy" alt="Bar chart: on randomized scenes, training on fixed scenes scores 0.600 and training on randomized scenes 0.982. Measured on rendered scenes; real photos have not been tested yet"/></a></div>
+    <figcaption>Accuracy on rendered test scenes. Real photos have not been tested yet<span class="swipe-hint">. Swipe sideways to see the whole chart.</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a class="frame" href="../assets/gamedev/synthvision/detector-comparison.jpg" target="_blank" rel="noopener"><img src="../assets/gamedev/synthvision/detector-comparison.jpg" width="1920" height="1280" loading="lazy" alt="Detector results on rendered scenes. The top row has many wrong boxes, the bottom row few"/></a>
+    <figcaption>The detectors' worst images. Top: trained on fixed scenes. Bottom: trained on randomized scenes. Green is correct, red is wrong, yellow was missed</figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2>Limits and next steps</h2>
+  <ul class="limits">
+    <li>The next step is to test the detectors on real photos. That decides whether the approach helps outside the simulation.</li>
+    <li>The objects are simplified models, and everything has been run on one computer.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Technologies</h2>
+  <div class="tech">
+    <span class="pill"><span class="dot"></span>Unreal Engine 5.8</span>
+    <span class="pill"><span class="dot"></span>C++</span>
+    <span class="pill"><span class="dot"></span>Chaos Physics</span>
+    <span class="pill"><span class="dot"></span>PCG</span>
+    <span class="pill"><span class="dot"></span>Lumen</span>
+    <span class="pill"><span class="dot"></span>Slate</span>
+    <span class="pill"><span class="dot"></span>Python</span>
+    <span class="pill"><span class="dot"></span>PyTorch</span>
+    <span class="pill"><span class="dot"></span>OpenCV</span>
+    <span class="pill"><span class="dot"></span>OpenUSD</span>
+    <span class="pill"><span class="dot"></span>SQLite</span>
+  </div>
+</section>
+
+</div>
+
+<footer class="page-foot" style="margin-top:40px;">
+  <div>© 2026 Hemanth Yarramsetti · XR &amp; Real-Time 3D Developer · Graphics &amp; Simulation · Technical Artist</div>
+  <a href="gamedev.html#simulation">← Graphics &amp; Simulation</a>
+  <a href="../index.html">Back to home ↗</a>
+</footer>
+
+</main>
+</body>
+</html>

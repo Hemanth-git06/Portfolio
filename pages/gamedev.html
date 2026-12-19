@@ -44,6 +44,18 @@
     .shader-cards .project{ grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .shader-cards .thumb{ height: 96px; }
   }
+
+  /* Project card that opens its own page: picture beside text, stacked on small screens */
+  .proj-card.wide{ grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 0; }
+  .proj-card.wide .thumb{ flex: 0 0 54%; height: auto; min-height: 0; aspect-ratio: 16/9; }
+  .proj-card.wide .meta{ padding: 28px 32px; }
+  .proj-card.wide .sub{ color: hsl(var(--cat-hue) 90% 78%); font-size: 1rem; line-height: 1.35; }
+  .proj-card.wide:focus-visible{ outline: 2px solid hsl(var(--cat-hue) 90% 70%); outline-offset: 3px; }
+  @media (max-width: 860px){
+    .proj-card.wide{ flex-direction: column; align-items: stretch; }
+    .proj-card.wide .thumb{ flex: none; width: 100%; }
+    .proj-card.wide .meta{ padding: 22px; }
+  }
 </style>
 </head>
 <body>
@@ -67,7 +79,7 @@
 
 <section class="hero-section">
   <div>
-    <div class="h-eyebrow">Track 02 / 04 · 3 projects</div>
+    <div class="h-eyebrow">Track 02 / 04 · 4 projects</div>
     <h1 class="h-title"><span class="hero-heading">Graphics &amp;</span><br/><span class="accent-heading">Simulation</span></h1>
     <p class="h-subtitle">Real-time shaders and rendering experiments alongside tight, readable mechanics and AI behaviors in Unity &amp; Unreal — built in C#, C++ and Shader Graph. Prototypes that feel alive within a week, plus the editor tools and pipelines to ship them faster next time.</p>
     <div class="h-actions">
@@ -206,6 +218,19 @@
     <span class="pill"><span class="dot"></span>Physics Systems</span>
     <span class="pill"><span class="dot"></span>AI Behaviors</span>
     <span class="pill"><span class="dot"></span>Game Prototypes</span>
+  </div>
+
+  <div class="grid-projects">
+    <a class="proj-card wide" href="synthvision.html">
+      <div class="thumb has-img"><img src="../assets/gamedev/synthvision/poster.jpg" width="1706" height="960" loading="lazy" alt="Rendered pile of mugs, bottles and boxes on a table"/></div>
+      <div class="meta">
+        <h3 class="name">SynthVision</h3>
+        <div class="sub">Real-Time Simulation &amp; Synthetic Data Toolkit</div>
+        <p class="desc">An Unreal Engine toolkit that simulates randomized scenes and turns them into labelled datasets for computer vision.</p>
+        <div class="tags"><span class="tag">Unreal Engine</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">PyTorch</span></div>
+        <div class="foot"><span class="yr">Personal project · 2026</span><span class="arr">→</span></div>
+      </div>
+    </a>
   </div>
 </section>
 
