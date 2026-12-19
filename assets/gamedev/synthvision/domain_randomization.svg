@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" width="860" height="372" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Trained on fixed scenes, a detector fails when conditions change</text>
+<text x="24.0" y="56.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Detection accuracy (mAP50) on 200 held-out rendered scenes of each kind</text>
+<text x="24.0" y="356.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Mean of three training seeds. Rendered scenes only: this says nothing about real photos, which have not been tested</text>
+<rect x="24" y="76" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="42.0" y="86.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Trained on fixed scenes</text>
+<rect x="231.6" y="76" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="249.6" y="86.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Trained on randomized scenes</text>
+<line x1="64.0" y1="304.0" x2="820.0" y2="304.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="54.0" y="308.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="64.0" y1="256.5" x2="820.0" y2="256.5" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="54.0" y="260.5" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.25</text>
+<line x1="64.0" y1="209.0" x2="820.0" y2="209.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="54.0" y="213.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.5</text>
+<line x1="64.0" y1="161.5" x2="820.0" y2="161.5" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="54.0" y="165.5" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.75</text>
+<line x1="64.0" y1="114.0" x2="820.0" y2="114.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="54.0" y="118.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1</text>
+<text x="253.0" y="324.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Tested on fixed scenes</text>
+<path d="M228.0,304.0v-185.4q0,-4 4,-4h16.0q4,0 4,4v185.4z" fill="#f47230"/>
+<text x="228.0" y="106.6" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">0.997</text>
+<path d="M254.0,304.0v-183.9q0,-4 4,-4h16.0q4,0 4,4v183.9z" fill="#257de0"/>
+<text x="278.0" y="108.1" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">0.989</text>
+<text x="631.0" y="324.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Tested on randomized scenes</text>
+<path d="M606.0,304.0v-110.0q0,-4 4,-4h16.0q4,0 4,4v110.0z" fill="#f47230"/>
+<text x="606.0" y="182.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">0.600</text>
+<path d="M632.0,304.0v-182.6q0,-4 4,-4h16.0q4,0 4,4v182.6z" fill="#257de0"/>
+<text x="656.0" y="109.4" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">0.982</text>
+</svg>

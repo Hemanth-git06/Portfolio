@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 498" width="860" height="498" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">Where the time of one sample goes</text>
+<text x="24.0" y="56.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Milliseconds per 1024 x 1024 sample. In total 0.76 s before and 0.41 s after</text>
+<text x="24.0" y="482.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">domain_randomized, 100 samples, mean of two runs on an RTX 5070. Source: Benchmarks/results</text>
+<rect x="24" y="76" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="42.0" y="86.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">Before optimization</text>
+<rect x="202.8" y="76" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="220.8" y="86.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400">After</text>
+<line x1="190.0" y1="108.0" x2="190.0" y2="430.0" stroke="#c2c2c2" stroke-width="1.0"/>
+<text x="190.0" y="448.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="312.0" y1="108.0" x2="312.0" y2="430.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="312.0" y="448.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="434.0" y1="108.0" x2="434.0" y2="430.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="434.0" y="448.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<line x1="556.0" y1="108.0" x2="556.0" y2="430.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="556.0" y="448.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">300</text>
+<line x1="678.0" y1="108.0" x2="678.0" y2="430.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="678.0" y="448.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">400</text>
+<line x1="800.0" y1="108.0" x2="800.0" y2="430.0" stroke="#e7e7e7" stroke-width="1.0"/>
+<text x="800.0" y="448.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">500</text>
+<text x="178.0" y="136.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Scene generation</text>
+<path d="M190.0,114.0h1.4q4,0 4,4v8.0q0,4 -4,4h-1.4z" fill="#f47230"/>
+<text x="201.4" y="126.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">4</text>
+<path d="M190.0,132.0h1.7q4,0 4,4v8.0q0,4 -4,4h-1.7z" fill="#257de0"/>
+<text x="201.7" y="144.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">5</text>
+<text x="178.0" y="182.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Physics</text>
+<path d="M190.0,160.0h32.8q4,0 4,4v8.0q0,4 -4,4h-32.8z" fill="#f47230"/>
+<text x="232.8" y="172.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">30</text>
+<path d="M190.0,178.0h41.3q4,0 4,4v8.0q0,4 -4,4h-41.3z" fill="#257de0"/>
+<text x="241.3" y="190.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">37</text>
+<text x="178.0" y="228.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Waiting for shaders</text>
+<path d="M190.0,206.0h15.6q4,0 4,4v8.0q0,4 -4,4h-15.6z" fill="#f47230"/>
+<text x="215.6" y="218.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">16</text>
+<path d="M190.0,224.0h14.5q4,0 4,4v8.0q0,4 -4,4h-14.5z" fill="#257de0"/>
+<text x="214.5" y="236.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">15</text>
+<text x="178.0" y="274.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Colour</text>
+<path d="M190.0,252.0h577.4q4,0 4,4v8.0q0,4 -4,4h-577.4z" fill="#f47230"/>
+<text x="777.4" y="264.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">477</text>
+<path d="M190.0,270.0h288.9q4,0 4,4v8.0q0,4 -4,4h-288.9z" fill="#257de0"/>
+<text x="488.9" y="282.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">240</text>
+<text x="178.0" y="320.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Depth and masks</text>
+<path d="M190.0,298.0h108.5q4,0 4,4v8.0q0,4 -4,4h-108.5z" fill="#f47230"/>
+<text x="308.5" y="310.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">92</text>
+<path d="M190.0,316.0h20.0q4,0 4,4v8.0q0,4 -4,4h-20.0z" fill="#257de0"/>
+<text x="220.0" y="328.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">20</text>
+<text x="178.0" y="366.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Writing files</text>
+<path d="M190.0,344.0h130.0q4,0 4,4v8.0q0,4 -4,4h-130.0z" fill="#f47230"/>
+<text x="330.0" y="356.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">110</text>
+<path d="M190.0,362.0h70.1q4,0 4,4v8.0q0,4 -4,4h-70.1z" fill="#257de0"/>
+<text x="270.1" y="374.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">61</text>
+<text x="178.0" y="412.0" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Editor between stages</text>
+<path d="M190.0,390.0h28.3q4,0 4,4v8.0q0,4 -4,4h-28.3z" fill="#f47230"/>
+<text x="228.3" y="402.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">27</text>
+<path d="M190.0,408.0h36.0q4,0 4,4v8.0q0,4 -4,4h-36.0z" fill="#257de0"/>
+<text x="236.0" y="420.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">33</text>
+</svg>
