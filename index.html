@@ -470,13 +470,152 @@ function Nav() {
             </a>
           )}
         </div>
-        <a href="#contact" className="btn-ghost hidden sm:inline-flex md:hidden xl:inline-flex whitespace-nowrap xl:!text-[14px]">Let's talk</a>
       </div>
     </nav>);
 
 }
 
 /* ---------- HERO ---------- */
+/* ---------- DEPTH AVATAR ----------
+   Gives the flat portrait depth with light only. The picture itself never moves: a soft light follows the
+   cursor across the face, with an edge light and a shadow behind. HEAD and NOSE describe the face position
+   in assets/me.png (fractions of the image, from the top left), so update them if the picture changes.
+   Shows the plain image without WebGL2 or when the visitor prefers reduced motion. */
+const AVATAR_VERT = `#version 300 es
+in vec2 a; out vec2 uv;
+void main(){ uv = vec2(a.x, -a.y) * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }`;
+
+const AVATAR_FRAG = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o;
+uniform sampler2D img; uniform vec2 light;
+const vec2 HEAD = vec2(0.490, 0.470), HEAD_R = vec2(0.330, 0.430);
+const vec2 NOSE = vec2(0.514, 0.585);
+float bump(vec2 p, vec2 c, vec2 r){ vec2 q = (p - c) / r; return exp(-dot(q, q)); }
+float form(vec2 p){ return 0.85 * bump(p, HEAD, HEAD_R) + 0.05 * bump(p, NOSE, vec2(0.090, 0.100)); }
+float cover(vec2 p, float lod){ return textureLod(img, p, lod).a; }
+void main(){
+  vec4 c = texture(img, uv);
+  // Rounded surface normal
+  float e = 0.012;
+  vec2 g = vec2(form(uv + vec2(e, 0.0)) - form(uv - vec2(e, 0.0)), form(uv + vec2(0.0, e)) - form(uv - vec2(0.0, e))) / (2.0 * e);
+  vec3 n = normalize(vec3(-g * 0.42, 1.0));
+  vec3 l = normalize(vec3(light * 1.1, 0.9));
+  float lit = dot(n, l) - l.z;
+  vec3 tint = mix(vec3(0.62, 0.52, 1.0), vec3(1.0, 0.72, 0.48), smoothstep(-0.6, 0.6, light.x));
+  c.rgb *= 1.0 + 1.05 * lit;
+  c.rgb += c.a * tint * 0.40 * pow(max(lit, 0.0), 1.5);
+  // Edge light on the side facing the light
+  float rim = c.a * clamp(1.0 - cover(uv + light * 0.022, 3.0), 0.0, 1.0);
+  c.rgb += tint * rim * 0.55;
+  // Soft shadow behind, falling away from the light
+  vec2 s = uv + light * 0.050 + vec2(0.0, -0.020);
+  float d = 0.0;
+  for (int i = 0; i < 8; i++) { float t = float(i) * 0.7854; d += cover(s + 0.022 * vec2(cos(t), sin(t)), 4.0); }
+  float shadow = 0.55 * d / 8.0;
+  c.rgb = min(c.rgb, vec3(c.a));
+  o = vec4(c.rgb, c.a + shadow * (1.0 - c.a));
+}`;
+
+function DepthAvatar({ src, alt }) {
+  const imgRef = useRef(null);
+  const canvasRef = useRef(null);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current, canvas = canvasRef.current;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let gl, raf = 0, visible = true, stopped = false, lightLoc;
+    const target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+    let lastMove = -1e9, lastFrame = 0;
+
+    const onMove = (e) => {
+      if (e.pointerType === 'touch') return;
+      const b = canvas.getBoundingClientRect();
+      target.x = Math.tanh((e.clientX - b.left - b.width / 2) / 320);
+      target.y = Math.tanh((e.clientY - b.top - b.height / 2) / 320);
+      lastMove = performance.now();
+    };
+
+    const frame = (t) => {
+      raf = 0;
+      if (stopped || !visible || document.hidden) return;
+      // With no recent cursor movement (and on phones) the light drifts slowly by itself.
+      if (t - lastMove > 4000) {
+        target.x = Math.sin(t / 1700) * 0.55;
+        target.y = Math.sin(t / 2600 + 1) * 0.3;
+      }
+      // Same easing speed on 60 Hz, 120 Hz and slow displays
+      const ease = 1 - Math.exp(-Math.min(t - lastFrame, 250) / 230);
+      lastFrame = t;
+      cur.x += (target.x - cur.x) * ease;
+      cur.y += (target.y - cur.y) * ease;
+      const size = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
+      if (size && canvas.width !== size) { canvas.width = canvas.height = size; }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(lightLoc, cur.x, cur.y);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      raf = requestAnimationFrame(frame);
+    };
+    const wake = () => { if (!raf && gl && !stopped) raf = requestAnimationFrame(frame); };
+
+    const start = () => {
+      if (stopped || gl) return;
+      gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true });
+      if (!gl) return;
+      const prog = gl.createProgram();
+      [[gl.VERTEX_SHADER, AVATAR_VERT], [gl.FRAGMENT_SHADER, AVATAR_FRAG]].forEach(([type, code]) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, code);
+        gl.compileShader(sh);
+        gl.attachShader(prog, sh);
+      });
+      gl.bindAttribLocation(prog, 0, 'a');
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn('Avatar shader:', gl.getProgramInfoLog(prog)); gl = null; return; }
+      gl.useProgram(prog);
+      lightLoc = gl.getUniformLocation(prog, 'light');
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); } catch (err) { gl = null; return; }
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      setLive(true);
+      wake();
+    };
+
+    const onLost = () => { stopped = true; setLive(false); };
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) wake(); });
+    io.observe(canvas);
+    canvas.addEventListener('webglcontextlost', onLost);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('visibilitychange', wake);
+    if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start);
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      img.removeEventListener('load', start);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('visibilitychange', wake);
+    };
+  }, []);
+
+  return (
+    <div className="absolute inset-0 rounded-full overflow-hidden" style={{ background: 'radial-gradient(closest-side, rgba(140,123,255,0.25), transparent 70%)' }}>
+      <img ref={imgRef} src={src} alt={alt} className="absolute inset-0 w-full h-full object-cover" style={{ opacity: live ? 0 : 1 }} />
+      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full" style={{ opacity: live ? 1 : 0 }}></canvas>
+    </div>);
+
+}
+
 function Hero({ tweaks }) {
   return (
     <section id="top" className="relative min-h-[82vh] flex flex-col px-5 sm:px-8 md:px-10 pt-28 pb-10">
@@ -506,9 +645,7 @@ function Hero({ tweaks }) {
             <div className="portrait-frame w-[140px] h-[140px] md:w-[180px] md:h-[180px] rounded-full">
               {tweaks.showOrbit && <div className="orbit"></div>}
               <div className="portrait-glass"></div>
-              <img src="assets/me.png" alt="Portrait" className="absolute inset-0 w-full h-full object-cover rounded-full" style={{
-                background: 'radial-gradient(closest-side, rgba(140,123,255,0.25), transparent 70%)'
-              }} />
+              <DepthAvatar src="assets/me.png" alt="Portrait" />
             </div>
           </Magnet>
           <div className="flex flex-col items-start gap-3">
@@ -552,9 +689,6 @@ function SkillsMarquee() {
         <div className="reveal">
           <div className="mono text-[11px] uppercase tracking-[0.2em] text-white/55 mb-2">Toolbelt · 16</div>
           <h2 className="text-3xl md:text-5xl font-bold">Software & languages I live in</h2>
-        </div>
-        <div className="hidden md:flex items-center gap-2 reveal">
-          <span className="pill"><span className="dot"></span> Hover to check</span>
         </div>
       </div>
 
@@ -636,7 +770,7 @@ function About() {
 
 /* ---------- EXPERIENCE ---------- */
 const EXPERIENCE = [
-{ role: 'Research Assistant', org: 'Cleveland State University', type: 'Part-time', period: 'Aug 2024 – Present', duration: '2 years 1 month', location: 'Cleveland, Ohio, United States · On-site', desc: "Computer Graphics & Real-Time Rendering\nConducting research in computer graphics and real-time rendering for immersive technologies, focusing on visual fidelity, rendering performance, and computational efficiency. Exploring graphics programming, rendering pipelines, GPU optimization, and performance evaluation on standalone XR hardware using Unity, Blender, and Meta Quest 3.\n\nMixed Reality & MetaHuman Interaction\nDeveloped a MetaHuman-based virtual instructor in Unreal Engine for real-world task guidance and robot-stacking workflows within immersive AR/VR environments. Designed interactive agent behaviors and communication workflows supporting human-robot interaction (HRI), robotics simulation, and human-centered computing. Developed, optimized, and deployed interactive 3D environments on Meta Quest for experimental research scenarios.\n\nReal-Time Embedded Systems & Physical Prototyping\nDesigned and built XR-controlled embedded prototypes using Unity, Meta Quest 3, Python, and microcontrollers. Conducted applied research on responsiveness and performance in real-time embedded systems. Developed physical prototypes through 3D modeling and additive manufacturing, integrating embedded controllers, sensors, and mechanical components.\n\nBIM, VR & Digital Construction\nDeveloping BIM-to-VR workflows by creating and optimizing Autodesk Revit models, integrating them into Unity, and delivering immersive architectural walkthroughs using Visbox CAVE visualization systems. Converting BIM geometry into 3D-printable architectural models to support physical and digital visualization workflows. Exploring Procore and Autodesk Forma for construction scheduling, cost tracking, RFIs, submittals, safety management, and project visualization." },
+{ role: 'Research Assistant', org: 'Cleveland State University', type: 'Part-time', period: 'Aug 2024 – Present', duration: '2 years 1 month', location: ['Cleveland, Ohio', 'United States', 'On-site'], desc: "Computer Graphics & Real-Time Rendering\nConducting research in computer graphics and real-time rendering for immersive technologies, focusing on visual fidelity, rendering performance, and computational efficiency. Exploring graphics programming, rendering pipelines, GPU optimization, and performance evaluation on standalone XR hardware using Unity, Blender, and Meta Quest 3.\n\nMixed Reality & MetaHuman Interaction\nDeveloped a MetaHuman-based virtual instructor in Unreal Engine for real-world task guidance and robot-stacking workflows within immersive AR/VR environments. Designed interactive agent behaviors and communication workflows supporting human-robot interaction (HRI), robotics simulation, and human-centered computing. Developed, optimized, and deployed interactive 3D environments on Meta Quest for experimental research scenarios.\n\nReal-Time Embedded Systems & Physical Prototyping\nDesigned and built XR-controlled embedded prototypes using Unity, Meta Quest 3, Python, and microcontrollers. Conducted applied research on responsiveness and performance in real-time embedded systems. Developed physical prototypes through 3D modeling and additive manufacturing, integrating embedded controllers, sensors, and mechanical components.\n\nBIM, VR & Digital Construction\nDeveloping BIM-to-VR workflows by creating and optimizing Autodesk Revit models, integrating them into Unity, and delivering immersive architectural walkthroughs using Visbox CAVE visualization systems. Converting BIM geometry into 3D-printable architectural models to support physical and digital visualization workflows. Exploring Procore and Autodesk Forma for construction scheduling, cost tracking, RFIs, submittals, safety management, and project visualization." },
 { role: '3D Artist', org: 'Nextech3D.AI', type: 'Full-time', period: 'Aug 2023 – Sep 2023', duration: '2 months', location: 'India · Remote', desc: "Created and optimized real-time 3D assets for e-commerce visualization and augmented reality applications, ensuring visual accuracy, asset quality, and performance efficiency." },
 { role: '3D Junior Artist', org: 'Amazon', type: 'Full-time', period: 'May 2022 – Jul 2023', duration: '1 year 3 months', location: 'Hyderabad, Telangana, India', desc: "Designed and developed production-ready 3D assets for Amazon's e-commerce and augmented reality experiences, ensuring accurate digital representations of physical products. Contributed to scalable 3D content production workflows, balancing visual fidelity, technical specifications, asset optimization, and real-time rendering performance to enhance interactive product visualization and customer experiences." },
 { role: '3D Technical Artist', org: 'Imaginate | Collaborate in VR/AR', type: 'Full-time', period: 'Aug 2020 – Oct 2021', duration: '1 year 3 months', location: 'Hyderabad, Telangana, India', desc: "Created and optimized 3D assets and immersive environments for AR/VR applications, integrating production-ready content into Unity. Developed Unity scripts and automation tools to streamline 3D production workflows. Supported technical implementation, performance optimization, and quality assurance by testing assets, interactions, and functionality within immersive virtual environments." }];
@@ -662,9 +796,9 @@ function Experience() {
                 <div className="text-white/60 text-sm md:text-base mt-1">{e.org} · {e.type}</div>
               </div>
               <div className="col-span-12 md:col-span-2 mono text-white/50 text-xs md:text-sm">
-                <div>{e.period}</div>
+                <div className={i === 0 ? 'whitespace-nowrap' : ''}>{e.period}</div>
                 {i === 0 ?
-              <div className="text-white/40 text-xs md:text-sm mt-1">{e.location}</div> :
+              <div className="text-white/40 text-xs md:text-sm mt-1 space-y-1 whitespace-nowrap">{e.location.map((l) => <div key={l}>{l}</div>)}</div> :
 
               <div className="text-white/35 mt-1">{e.duration}</div>}
 
@@ -912,7 +1046,6 @@ function Certifications() {
 
 /* ---------- CONTACT ---------- */
 function Contact() {
-  const [copied, setCopied] = useState(false);
   const email = 'hemanththyagi@gmail.com';
   return (
     <section id="contact" className="relative px-5 sm:px-8 md:px-10 pt-[71px] pb-24 md:pb-36">
@@ -922,21 +1055,16 @@ function Contact() {
           <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full" style={{
             filter: 'blur(20px)', height: "342px", background: "radial-gradient(closest-side, rgba(194, 75, 255, 0.35), transparent 70%) center bottom"
           }}></div>
-          <div className="grid grid-cols-12 gap-8 relative">
-            <div className="col-span-12 md:col-span-7">
-              <div className="mono text-[11px] uppercase tracking-[0.2em] text-white/55 mb-3">Open to roles · 2026</div>
+          <div className="grid grid-cols-12 gap-y-8 lg:gap-x-8 relative">
+            <div className="col-span-12 lg:col-span-7">
+              <div className="mono text-[11px] uppercase tracking-[0.2em] text-white/55 mb-3">Open to roles from May 2027</div>
               <h2 className="font-black uppercase leading-[0.9] tracking-tight" style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)' }}>
                 <span className="hero-heading">Let's build</span><br />
                 <span className="accent-heading">something alive.</span>
               </h2>
-              <p className="mt-6 text-white/65 max-w-md text-base md:text-lg">I love working at the seam of art and engineering. Let's get in touch.</p>
-              <div className="flex flex-wrap items-center gap-3 mt-8">
-                <button onClick={() => {navigator.clipboard.writeText(email);setCopied(true);setTimeout(() => setCopied(false), 1600);}} className="btn-primary">
-                  {copied ? '✓ Copied' : 'Copy email'}
-                </button>
-              </div>
+              <p className="mt-6 text-white/65 max-w-md text-base md:text-lg">I love working at the seam of art and engineering.</p>
             </div>
-            <div className="col-span-12 md:col-span-5 flex flex-col gap-3" style={{ height: "347px", textAlign: "left", borderWidth: "0px", margin: "0px", padding: "5px", justifyContent: "center" }}>
+            <div className="col-span-12 lg:col-span-5 flex flex-col gap-3" style={{ height: "347px", textAlign: "left", borderWidth: "0px", margin: "0px", padding: "5px", justifyContent: "center" }}>
               {[
               ['Email', email, `mailto:${email}`],
               ['Phone', '+1 (216) 640-5166', 'tel:+12166405166'],
@@ -953,11 +1081,6 @@ function Contact() {
             </div>
           </div>
         </div>
-
-        <footer className="mt-12 flex items-center justify-between flex-wrap gap-3 text-white/45 mono text-[11px] uppercase tracking-[0.2em]">
-          <div>© 2026 Hemanth Yarramsetti</div>
-          <div>Cleveland, OH</div>
-        </footer>
       </div>
     </section>);
 
