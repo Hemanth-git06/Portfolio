@@ -8,7 +8,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="_subpage.css" />
-<style>:root{ --cat-hue: 150; }</style>
+<style>
+  :root{ --cat-hue: 150; }
+  .tool-demo{ margin: 0; min-width: 0; }
+  .tool-demo video{ width:100%; aspect-ratio: 16/9; display:block; background:#0a0816; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); }
+  .tool-demo figcaption{ margin-top: 14px; }
+  .tool-demo .demo-label{ font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .tool-demo h4{ margin: 6px 0 0; font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
+  .tool-demo p{ margin: 6px 0 0; max-width: 760px; color: rgba(255,255,255,0.65); font-size: 0.95rem; line-height: 1.55; }
+  .worldbuilder-grid{ gap: 32px 14px; }
+  .worldbuilder-grid > .tool-demo{ background: none; border: 0; border-radius: 0; overflow: visible; }
+  .worldbuilder-grid > .tool-demo > video{ height: auto; }
+  .worldbuilder-grid > .tool-demo:hover > video{ transform: none; }
+  @media (min-width: 1100px){ .tools-row-6{ grid-template-columns: repeat(7, 1fr); } }
+</style>
 </head>
 <body>
 <div class="nebula"></div>
@@ -40,6 +53,7 @@
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:24px;">
       <span class="pill"><span class="dot"></span>Python</span>
       <span class="pill"><span class="dot"></span>C#</span>
+      <span class="pill"><span class="dot"></span>C++</span>
       <span class="pill"><span class="dot"></span>Maya</span>
       <span class="pill"><span class="dot"></span>Unity Editor</span>
       <span class="pill"><span class="dot"></span>Unreal Engine</span>
@@ -98,6 +112,44 @@
       </div>
     </article>
 
+    <article class="project" id="worldbuilder">
+      <header class="project-head">
+        <div class="project-num mono">03</div>
+        <div class="project-info">
+          <h3 class="project-name">WorldBuilder: Spline-Based World Building Tools for Unreal Engine 5</h3>
+          <p class="project-desc">WorldBuilder is an Unreal Engine 5 editor plugin I created for environment artists. Draw a path in the viewport and it builds bridges, rivers, walls and roads that stay fully editable. Artists can use their own meshes, and everything updates live as they drag points.</p>
+          <div class="project-tags">
+            <span class="tag">Unreal Engine 5</span><span class="tag">C++</span><span class="tag">Slate UI</span><span class="tag">Splines</span><span class="tag">Procedural Tools</span><span class="tag">Technical Art</span>
+          </div>
+        </div>
+      </header>
+      <div class="shader-grid worldbuilder-grid">
+        <figure class="tool-demo span-12">
+          <video src="../assets/techart/worldbuilder/bridge-generator.mp4" poster="../assets/techart/worldbuilder/bridge-generator.jpg" width="1920" height="1080" autoplay loop muted playsinline controls preload="metadata" aria-label="Bridge Generator tool demo"></video>
+          <figcaption>
+            <div class="demo-label mono">Tool demo</div>
+            <h4>Bridge Generator</h4>
+            <p>Draw a path and get a complete bridge in any shape, with deck, railings and supports that rebuild live.</p>
+          </figcaption>
+        </figure>
+        <figure class="tool-demo span-6">
+          <video src="../assets/techart/worldbuilder/water-generator.mp4" poster="../assets/techart/worldbuilder/water-generator.jpg" width="1920" height="1080" autoplay loop muted playsinline controls preload="metadata" aria-label="River &amp; Water Generator tool demo"></video>
+          <figcaption>
+            <div class="demo-label mono">Tool demo</div>
+            <h4>River &amp; Water Generator</h4>
+            <p>Draw rivers through a landscape, then adjust width, height, colour and waves.</p>
+          </figcaption>
+        </figure>
+        <figure class="tool-demo span-6">
+          <video src="../assets/techart/worldbuilder/wall-generator.mp4" poster="../assets/techart/worldbuilder/wall-generator.jpg" width="1920" height="1080" autoplay loop muted playsinline controls preload="metadata" aria-label="Modular Wall Generator tool demo"></video>
+          <figcaption>
+            <div class="demo-label mono">Tool demo</div>
+            <h4>Modular Wall Generator</h4>
+            <p>Turn a simple path into a fortress wall with corner towers and gates, using any mesh kit.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </article>
 
   </div>
 </section>
@@ -110,7 +162,9 @@
   <ul class="tools-row tools-row-6">
     <li class="tool"><div class="tool-icon"><img src="../assets/skills/python.png" alt=""/></div><span>Python</span></li>
     <li class="tool"><div class="tool-icon"><img src="../assets/skills/csharp.svg" alt=""/></div><span>C#</span></li>
+    <li class="tool"><div class="tool-icon"><img src="../assets/skills/cplus.svg" alt=""/></div><span>C++</span></li>
     <li class="tool"><div class="tool-icon"><img src="../assets/skills/unity.svg" alt="" style="filter:brightness(0) invert(1) opacity(0.92);"/></div><span>Unity</span></li>
+    <li class="tool"><div class="tool-icon"><img src="../assets/skills/unreal.svg" alt="" style="filter:brightness(0) invert(1) opacity(0.92);"/></div><span>Unreal</span></li>
     <li class="tool"><div class="tool-icon"><img src="../assets/skills/maya.jpg" alt=""/></div><span>Maya</span></li>
     <li class="tool"><div class="tool-icon"><img src="../assets/skills/revit.png" alt=""/></div><span>Revit</span></li>
   </ul>
@@ -118,7 +172,7 @@
 
 <footer class="page-foot">
   <div>© 2026 Hemanth Yarramsetti · XR &amp; Real-Time 3D Developer · Graphics &amp; Simulation · Technical Artist</div>
-  <div>Technical Art · Pipeline Tools · Python · C#</div>
+  <div>Technical Art · Pipeline Tools · Python · C# · C++</div>
   <a href="../index.html">Back to home ↗</a>
 </footer>
 
