@@ -13,6 +13,8 @@
   /* Project subtitle and role line */
   .project-sub{ margin-top: 6px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsl(var(--cat-hue) 90% 72%); }
   .project-role{ color: rgba(255,255,255,0.92); font-weight: 600; }
+  /* Three videos in one row; stacks on phones like the other video layouts */
+  @media (min-width: 701px){ .video-row{ grid-template-columns: repeat(3, 1fr); max-width: none; } }
   /* Game jam: compact video with a 2x2 of screenshots beside it */
   .jam-grid .jam-video{ grid-column: span 6; grid-row: span 2; }
   .jam-grid .jam-shot{ grid-column: span 3; }
@@ -43,9 +45,6 @@
     <div class="h-eyebrow">Track 01 / 04 · 7 projects</div>
     <h1 class="h-title"><span class="hero-heading">XR &amp; Spatial</span><br/><span class="accent-heading">Computing</span></h1>
     <p class="h-subtitle">Hand-tracking, locomotion and interaction systems for Quest, Vision Pro and WebXR, from OpenXR up to interaction toolkits.</p>
-    <div class="h-actions">
-      <a class="btn-primary" href="../index.html#contact">Start a project</a>
-    </div>
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:24px;">
       <span class="pill"><span class="dot"></span>Unity XR</span>
       <span class="pill"><span class="dot"></span>OpenXR</span>
@@ -75,10 +74,10 @@
           </div>
         </div>
       </header>
-      <div class="video-triangle">
+      <div class="video-triangle video-row">
         <figure><video src="../assets/xr/unreal-environment.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
         <figure><video src="../assets/xr/xr.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
-        <figure class="apex"><video src="../assets/xr/metahuman-interaction.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
+        <figure><video src="../assets/xr/metahuman-interaction.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
       </div>
     </article>
 
