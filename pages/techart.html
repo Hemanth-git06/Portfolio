@@ -12,6 +12,9 @@
   :root{ --cat-hue: 150; }
   .tool-demo{ margin: 0; min-width: 0; }
   .tool-demo video{ width:100%; aspect-ratio: 16/9; display:block; background:#0a0816; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); }
+  .tool-demo a{ display: block; border-radius: 18px; }
+  .tool-demo a:focus-visible{ outline: 2px solid hsl(var(--cat-hue) 90% 70%); outline-offset: 3px; }
+  .tool-demo img{ width:100%; height:auto; aspect-ratio: 16/9; object-fit: cover; display:block; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); }
   .tool-demo figcaption{ margin-top: 14px; }
   .tool-demo .demo-label{ font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
   .tool-demo h4{ margin: 6px 0 0; font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
@@ -143,6 +146,44 @@
             <div class="demo-label mono">Tool demo</div>
             <h4>Modular Wall Generator</h4>
             <p>Turn a simple path into a fortress wall with corner towers and gates, using any mesh kit.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="project" id="mr-scene-converter">
+      <header class="project-head">
+        <div class="project-num mono">04</div>
+        <div class="project-info">
+          <h3 class="project-name">MR Scene Converter for Unreal Engine 5</h3>
+          <p class="project-desc">An Unreal Engine 5 editor plugin I created that turns an ordinary level into a mixed reality level for Meta Quest 3. Normally you have to find everything that hides the real room, such as sky, fog, floor and walls, then repair the lighting and set up passthrough. Doing that by hand on one small level took 26 steps.</p>
+          <p class="project-desc">The plugin scans the level, explains what blocks mixed reality, and makes the changes you choose on a copy, so the original isn't edited. It then reports what changed and what is left to do by hand, and one button undoes the conversion. So far I have converted one small indoor level and checked it on a Quest 3.</p>
+          <div class="project-tags">
+            <span class="tag">Unreal Engine 5</span><span class="tag">C++</span><span class="tag">Slate UI</span><span class="tag">Mixed Reality</span><span class="tag">Meta Quest 3</span><span class="tag">Editor Tool</span>
+          </div>
+        </div>
+      </header>
+      <div class="shader-grid worldbuilder-grid">
+        <figure class="tool-demo span-12">
+          <video src="../assets/techart/mrsceneconverter/mr-scene-converter-demo.mp4" poster="../assets/techart/mrsceneconverter/mr-scene-converter-demo.jpg" width="1920" height="1080" autoplay loop muted playsinline controls preload="metadata" aria-label="MR Scene Converter tool demo"></video>
+          <figcaption>
+            <div class="demo-label mono">Tool demo</div>
+            <h4>Scan, convert, report, undo</h4>
+            <p>The full process on a test level: 9 changes made, 3 items listed to do by hand, then everything undone with one button.</p>
+          </figcaption>
+        </figure>
+        <figure class="tool-demo span-6">
+          <a href="../assets/techart/mrsceneconverter/scan-full.jpg" target="_blank" rel="noopener"><img src="../assets/techart/mrsceneconverter/scan-panel.png" width="1002" height="564" loading="lazy" alt="Scan results listing each object, how severe it is, the change and the reason"/></a>
+          <figcaption>
+            <h4>Scan results</h4>
+            <p>Each item comes with a plain reason. Clear blockers are ticked for you, while floors and walls are your choice.</p>
+          </figcaption>
+        </figure>
+        <figure class="tool-demo span-6">
+          <a href="../assets/techart/mrsceneconverter/before-after.jpg" target="_blank" rel="noopener"><img src="../assets/techart/mrsceneconverter/before-after.jpg" width="1800" height="1012" loading="lazy" alt="The test level in the editor before conversion, with a sky, and after conversion, without it"/></a>
+          <figcaption>
+            <h4>Before and after in the editor</h4>
+            <p>The sky is gone and the lighting is repaired. The floor and walls still show here because they are hidden only in game, where objects can still rest on them.</p>
           </figcaption>
         </figure>
       </div>
