@@ -751,7 +751,7 @@ function About() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto text-center">
+      <div className="max-w-4xl mx-auto text-center md:pb-16 min-[1440px]:pb-0">
         <h2 className="reveal hero-heading font-black uppercase leading-none tracking-tight" style={{ fontSize: 'clamp(3rem, 12vw, 10rem)' }}>About</h2>
         <p ref={ref} className="mt-10 md:mt-14 text-lg md:text-2xl leading-relaxed text-white/85" style={{ textWrap: 'pretty' }}>
           {chars.map((c, i) => {
@@ -760,9 +760,6 @@ function About() {
             return <span key={i} className="char" style={{ opacity: lit ? 1 : 0.18, color: lit ? 'white' : 'rgba(255,255,255,0.6)' }}>{c}</span>;
           })}
         </p>
-        <div className="reveal mt-14 flex items-center justify-center gap-3 flex-wrap">
-          <a href="#contact" className="btn-primary">Get in touch</a>
-        </div>
       </div>
     </section>);
 
