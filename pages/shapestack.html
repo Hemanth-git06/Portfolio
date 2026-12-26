@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ShapeStack — Hemanth Yarramsetti · XR &amp; Real-Time 3D Developer</title>
+<meta name="description" content="A robotics simulation in Isaac Sim that learns which shapes stack, finds every stable tower in fewer tries, and builds them with a robot arm." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="_subpage.css" />
+<style>
+  :root{ --cat-hue: 28; }
+
+  /* Single-project page: one centred column, same type and frames as the category pages */
+  .case{ max-width: 1048px; margin: 0 auto; }
+  .case-hero{ padding: 130px 24px 40px; }
+  .case-hero .h-title{ font-size: clamp(2.6rem, 9vw, 7rem); }
+  .case-hero .case-sub{ margin-top: 18px; font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 500; line-height: 1.3; }
+  .case-hero .h-subtitle{ margin-top: 12px; max-width: 640px; }
+  .case .section{ padding: 40px 24px; }
+  .case .project-desc + .project-desc{ margin-top: 14px; }
+  .case strong{ color: #fff; font-weight: 600; }
+
+  /* Keeps the top bar readable while the white charts scroll under it */
+  .subnav{ background: linear-gradient(180deg, rgba(7,6,11,0.92), rgba(7,6,11,0.72)); }
+
+  /* Media keep their own proportions, so nothing is cropped */
+  .shot{ margin-top: 28px; }
+  .shot .frame{ display: block; border-radius: 18px; overflow: hidden; background: #0a0816; border: 1px solid rgba(255,255,255,0.08); transition: border-color .25s ease; }
+  .shot a.frame:hover{ border-color: rgba(255,255,255,0.28); }
+  .shot a.frame:focus-visible, .chart-frame a:focus-visible{ outline: 2px solid hsl(var(--cat-hue) 90% 70%); outline-offset: 3px; }
+  .shot img, .shot video{ width: 100%; height: auto; display: block; }
+  .shot figcaption{ margin-top: 10px; color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.5; max-width: 760px; }
+
+  /* Charts are drawn on white. They scroll sideways on phones so their notes stay readable */
+  .chart-frame{ background: #fff; border-radius: 18px; padding: 16px; overflow-x: auto; }
+  .chart-frame img{ min-width: 690px; max-width: none; }
+  .chart-frame.tall img{ min-width: 560px; max-width: 720px; margin: 0 auto; }
+  .swipe-hint{ display: none; }
+  @media (max-width: 760px){ .swipe-hint{ display: inline; } }
+
+  .steps{ list-style: none; margin-top: 24px; display: grid; }
+  .steps li{ display: grid; grid-template-columns: 34px 1fr; padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); line-height: 1.55; }
+  .steps .n{ color: hsl(var(--cat-hue) 90% 70%); font-size: 12px; line-height: 1.95; }
+
+  .case-note{ margin-top: 20px; max-width: 760px; padding: 14px 18px; border-radius: 14px; border: 1px solid hsl(var(--cat-hue) 80% 60% / 0.4); background: hsl(var(--cat-hue) 80% 50% / 0.1); line-height: 1.55; }
+  /* Two clips side by side, stacked on phones */
+  .clips{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 28px; }
+  .clips .shot{ margin-top: 0; }
+  .clips .clip-note{ margin: 0; align-self: center; }
+  @media (max-width: 700px){ .clips{ grid-template-columns: 1fr; } }
+  .limits{ margin: 14px 0 0 20px; max-width: 740px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+  .limits li + li{ margin-top: 8px; }
+  .tech{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="nebula"></div>
+<div class="grid-veil"></div>
+
+<nav class="subnav">
+  <div class="crumbs mono" style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase;">
+    <a href="gamedev.html#simulation">← <span class="lbl-full">Graphics &amp; Simulation</span><span class="lbl-short">Graphics</span></a>
+    <span class="sep">/</span>
+    <span style="color:white;">ShapeStack</span>
+  </div>
+</nav>
+
+<main class="page-wrap">
+<div class="case">
+
+<header class="case-hero">
+  <div class="h-eyebrow">Graphics &amp; Simulation · 2026</div>
+  <h1 class="h-title"><span class="accent-heading">ShapeStack</span></h1>
+  <p class="case-sub">Teaching a robot which shapes stack</p>
+  <p class="h-subtitle">Can a robot find every stable tower with fewer tries if it learns from each result? Yes. It needed 21 tries on average, against 60 in random order.</p>
+
+  <figure class="shot">
+      <div class="frame"><video src="../assets/gamedev/shapestack/tower_three_shapes.mp4" poster="../assets/gamedev/shapestack/tower_three_shapes.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="A robot arm in Isaac Sim stacks a cube and two prisms into a tower"></video></div>
+      <figcaption>The arm builds a tower from a cube and two prisms in Isaac Sim. Played at 3× speed, no sound.</figcaption>
+    </figure>
+</header>
+
+<section class="section">
+  <h2>The problem</h2>
+  <p class="project-desc">Four shape options and three levels give 64 possible towers. Only 12 of them stand. A robot that tries towers in random order has to test almost all of them before it has found every good one.</p>
+  <figure class="shot">
+    <a class="frame" href="../assets/gamedev/shapestack/shapes.jpg" target="_blank" rel="noopener"><img src="../assets/gamedev/shapestack/shapes.jpg" width="1280" height="720" loading="lazy" alt="Sixteen pairs of stacked shapes: spheres, cubes and prisms in every combination"/></a>
+    <figcaption>All 16 ways to put one shape on another</figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2>What I built</h2>
+  <ol class="steps">
+    <li><span class="n mono">01</span><span><strong>A physics test.</strong> Isaac Sim drops the shapes with small random offsets and friction, gives the top one a gentle push, and checks whether the stack still stands after 5 seconds. I ran 160 pair drops and 640 tower drops.</span></li>
+    <li><span class="n mono">02</span><span><strong>A learner.</strong> A logistic regression predicts the chance that each untested tower stands. The robot tries the most promising one and retrains. I compared 1,000 learned searches with 1,000 random ones, all replaying the recorded drops.</span></li>
+    <li><span class="n mono">03</span><span><strong>A robot.</strong> A Dobot CR5 arm picks up the shapes and builds the stacks on a table. I wrote the inverse kinematics, which turns a hand position into six joint angles, and the grasp for each shape.</span></li>
+  </ol>
+</section>
+
+<section class="section">
+  <h2>Decisions that mattered</h2>
+  <p class="project-desc"><strong>I added a push.</strong> In the first test, spheres balanced on flat surfaces for the full 5 seconds, so 8 of 16 pairs counted as stable. Real stacks get bumped. With a push of 2 cm per second, those two sphere pairs failed every time, and nothing else changed.</p>
+  <p class="project-desc"><strong>I checked the physics.</strong> I halved the simulation time step and ran everything again. All 160 pair results stayed the same. In the towers, 4 of 640 results changed, but the same 12 towers were stable.</p>
+  <p class="project-desc"><strong>I kept the model simple.</strong> With only 64 towers, a small model is enough, and its choices are easy to explain.</p>
+  <figure class="shot">
+    <div class="chart-frame tall"><a href="../assets/gamedev/shapestack/pairs_grid.png" target="_blank" rel="noopener"><img src="../assets/gamedev/shapestack/pairs_grid.png" width="1200" height="1260" loading="lazy" alt="Grid of pair results. Cubes and flat-ended prisms hold cubes and prisms 10 times out of 10. Every other pair fell 10 times out of 10"/></a></div>
+    <figcaption>Pair drops that still stood after the push<span class="swipe-hint">. Swipe sideways to see the whole chart.</span></figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2>Results</h2>
+  <p class="project-desc"><strong>Search:</strong> 21.3 tries on average when learning, 59.9 in random order. The best possible is 12.</p>
+  <figure class="shot">
+    <div class="chart-frame"><a href="../assets/gamedev/shapestack/headline.png" target="_blank" rel="noopener"><img src="../assets/gamedev/shapestack/headline.png" width="1500" height="690" loading="lazy" alt="Bar chart: random order needs 59.9 tries on average, learning needs 21.3, and the best possible is 12"/></a></div>
+    <figcaption>Average tries to find all 12 stable towers<span class="swipe-hint">. Swipe sideways to see the whole chart.</span></figcaption>
+  </figure>
+  <p class="project-desc" style="margin-top:32px;"><strong>With earlier experience:</strong> a version that first saw the 160 pair drops needed only 12 tries, with no wasted attempt. Those drops are a cost too, so I don't use it as the headline.</p>
+  <figure class="shot">
+    <div class="chart-frame"><a href="../assets/gamedev/shapestack/learning.png" target="_blank" rel="noopener"><img src="../assets/gamedev/shapestack/learning.png" width="1500" height="900" loading="lazy" alt="Line chart of stable towers found against towers tried, for random order, learning, and learning after seeing the pair drops"/></a></div>
+    <figcaption>Stable towers found as the search goes on<span class="swipe-hint">. Swipe sideways to see the whole chart.</span></figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2>Building the stacks</h2>
+  <p class="project-desc">The arm built the 6 stable pairs and 12 stable towers 10 times each. All 180 stacks stood, with every shape placed within 0.2 mm. The clips play at 3× speed.</p>
+  <div class="clips">
+    <figure class="shot">
+      <div class="frame"><video src="../assets/gamedev/shapestack/tower_three_cubes.mp4" poster="../assets/gamedev/shapestack/tower_three_cubes.jpg" width="960" height="540" controls playsinline preload="none" aria-label="The robot arm stacks three cubes"></video></div>
+      <figcaption>Three cubes</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><video src="../assets/gamedev/shapestack/tower_three_prisms.mp4" poster="../assets/gamedev/shapestack/tower_three_prisms.jpg" width="960" height="540" controls playsinline preload="none" aria-label="The robot arm stacks three prisms"></video></div>
+      <figcaption>Three prisms</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><video src="../assets/gamedev/shapestack/pair_cube_on_cube.mp4" poster="../assets/gamedev/shapestack/pair_cube_on_cube.jpg" width="960" height="540" controls playsinline preload="none" aria-label="The robot arm puts a cube on a cube"></video></div>
+      <figcaption>Cube on cube</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><video src="../assets/gamedev/shapestack/pair_prism_on_prism.mp4" poster="../assets/gamedev/shapestack/pair_prism_on_prism.jpg" width="960" height="540" controls playsinline preload="none" aria-label="The robot arm puts a prism on a prism"></video></div>
+      <figcaption>Prism on prism</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><video src="../assets/gamedev/shapestack/sphere_falls_off_cube.mp4" poster="../assets/gamedev/shapestack/sphere_falls_off_cube.jpg" width="960" height="540" controls playsinline preload="none" aria-label="The robot arm puts a sphere on a cube and the sphere rolls off"></video></div>
+      <figcaption>Sphere on cube</figcaption>
+    </figure>
+    <p class="project-desc clip-note"><strong>Failures:</strong> two pairs predicted to fall did fall, 20 times out of 20. Here the sphere rolls off the cube.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>What I would not claim</h2>
+  <ul class="limits">
+    <li>This is simulation only. A real arm would place less precisely, and would need a camera to find the shapes.</li>
+    <li>The model gets 85% of its predictions right, but always saying "falls" would get 81%. The gain comes from choosing better tries, not from near-perfect prediction.</li>
+    <li>The robot doesn't know when it has found all 12 towers. I count the tries from outside.</li>
+    <li>The arm built only towers already known to stand, so that part tests building, not learning.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Next steps</h2>
+  <p class="project-desc">Add a camera so the arm finds the shapes itself, then test whether the learner can handle shapes it has never seen.</p>
+</section>
+
+<section class="section">
+  <h2>Technologies</h2>
+  <div class="tech">
+    <span class="pill"><span class="dot"></span>NVIDIA Isaac Sim</span>
+    <span class="pill"><span class="dot"></span>Physics Simulation</span>
+    <span class="pill"><span class="dot"></span>Inverse Kinematics</span>
+    <span class="pill"><span class="dot"></span>Logistic Regression</span>
+  </div>
+  <p class="project-desc" style="font-size:0.9rem; margin-top:20px;">The CR5 robot model is by Dobot, used under the MIT license (Copyright (c) 2023 Dobot). Simulated in NVIDIA Isaac Sim.</p>
+</section>
+
+</div>
+
+<footer class="page-foot" style="margin-top:40px;">
+  <div>© 2026 Hemanth Yarramsetti · XR &amp; Real-Time 3D Developer · Graphics &amp; Simulation · Technical Artist</div>
+  <a href="gamedev.html#simulation">← Graphics &amp; Simulation</a>
+  <a href="../index.html">Back to home ↗</a>
+</footer>
+
+</main>
+</body>
+</html>
