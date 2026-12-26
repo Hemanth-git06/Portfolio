@@ -15,10 +15,6 @@
   .project-role{ color: rgba(255,255,255,0.92); font-weight: 600; }
   /* Three videos in one row; stacks on phones like the other video layouts */
   @media (min-width: 701px){ .video-row{ grid-template-columns: repeat(3, 1fr); max-width: none; } }
-  /* Game jam: compact video with a 2x2 of screenshots beside it */
-  .jam-grid .jam-video{ grid-column: span 6; grid-row: span 2; }
-  .jam-grid .jam-shot{ grid-column: span 3; }
-  @media (max-width: 860px){ .jam-grid .jam-video{ grid-column: span 12; } .jam-grid .jam-shot{ grid-column: span 6; } }
 </style>
 </head>
 <body>
@@ -42,7 +38,7 @@
 
 <section class="hero-section">
   <div>
-    <div class="h-eyebrow">Track 01 / 04 · 7 projects</div>
+    <div class="h-eyebrow">Track 01 / 04 · 6 projects</div>
     <h1 class="h-title"><span class="hero-heading">XR &amp; Spatial</span><br/><span class="accent-heading">Computing</span></h1>
     <p class="h-subtitle">Hand-tracking, locomotion and interaction systems for Quest, Vision Pro and WebXR, from OpenXR up to interaction toolkits.</p>
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:24px;">
@@ -179,34 +175,6 @@
       </header>
       <div class="shader-grid">
         <figure class="span-12 media-16x9 video"><video src="../assets/xr/medxr/med-xr-demo.mp4" autoplay loop muted playsinline controls preload="metadata" aria-label="MED XR 30-second demo on Meta Quest 3"></video></figure>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="game-jam">
-  <h2>Game Jam</h2>
-
-  <div class="projects-list">
-    <article class="project" id="first-ray-of-light">
-      <header class="project-head">
-        <div class="project-num mono">G1</div>
-        <div class="project-info">
-          <h3 class="project-name">First Ray of Light</h3>
-          <p class="project-sub mono">24-Hour VR Survival Game</p>
-          <p class="project-desc">A vaporwave-inspired VR survival game built in 24 hours around the jam's mechanical theme, <em>Speed of Light</em>. Each run lasts 8 min 20 s, the time sunlight takes to reach Earth. Players fire photon arrows that travel at the speed of light, use mirror reflections, fight off enemies and ride elevators between levels to complete time-sensitive objectives.</p>
-          <p class="project-desc"><strong class="project-role">Technical Lead &amp; Integrator:</strong> scene construction, level integration, XR interactions, locomotion, performance optimization and headset deployment.</p>
-          <div class="project-tags">
-            <span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">URP</span><span class="tag">OpenXR</span><span class="tag">XR Interaction Toolkit</span><span class="tag">Meta Quest 3S</span>
-          </div>
-        </div>
-      </header>
-      <div class="shader-grid jam-grid">
-        <figure class="jam-video media-16x9 video"><video src="../assets/gamedev/gamejam/first-ray-showcase.mp4" poster="../assets/gamedev/gamejam/first-ray-cover.jpg" autoplay loop muted playsinline controls preload="metadata" aria-label="First Ray of Light 30-second gameplay showcase"></video></figure>
-        <figure class="jam-shot media-16x9"><img src="../assets/gamedev/gamejam/archery.jpg" alt="Drawing the bow on an enemy in the neon atrium" loading="lazy"/></figure>
-        <figure class="jam-shot media-16x9"><img src="../assets/gamedev/gamejam/combat.jpg" alt="Enemy approaching across the neon grid floor" loading="lazy"/></figure>
-        <figure class="jam-shot media-16x9"><img src="../assets/gamedev/gamejam/level-two.jpg" alt="Level two of the vaporwave mall" loading="lazy"/></figure>
-        <figure class="jam-shot media-16x9"><img src="../assets/gamedev/gamejam/elevator.jpg" alt="Elevator panel used to move between levels" loading="lazy"/></figure>
       </div>
     </article>
   </div>
